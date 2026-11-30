@@ -18,10 +18,14 @@ dotenv.config()
 
 const app = express()
 
-app.use(cors({
-    origin: [ "http:localhost:5173" || process.env.CLIENT__URL],
+const corsOption = {
+    origin: [process.env.CLIENT__URL || "http:localhost:5173"],
+    methods : ["GET", "POST","PUT", "DELETE", "PATCH"],
+    allowedHeaders : ["Content-Type", "Authorization"] ,
     credentials: true
-}))
+}
+
+app.use(cors(corsOption))
 
 app.use(express.json())
 
