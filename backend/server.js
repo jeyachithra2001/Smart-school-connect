@@ -19,7 +19,7 @@ dotenv.config()
 const app = express()
 
 const corsOption = {
-    origin: [process.env.CLIENT__URL || "http:localhost:5173"],
+    origin: ["http://localhost:5173", "https://smart-school-connect-pi.vercel.app"],
     methods : ["GET", "POST","PUT", "DELETE", "PATCH"],
     allowedHeaders : ["Content-Type", "Authorization"] ,
     credentials: true
