@@ -1,0 +1,273 @@
+.welcome__sec {
+    background-color: rgb(208, 180, 244);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 12px;
+}
+
+.welcome__sec h1 {
+    font-size: 40px;
+    font-weight: bold;
+    margin: 20px;
+}
+
+.welcome__sec p {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 20px;
+}
+
+.welcome__sec .img {
+    width: 250px;
+    height: 250px;
+}
+
+.welcome__sec .img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Statistics Cards */
+
+.dashboard__center__sec {
+    padding: 20px;
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-evenly;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.dashboard__center__sec__box {
+    width: 22%;
+    background-color: rgb(34, 1, 56);
+    color: white;
+    border-radius: 10px;
+    padding: 20px;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+.box__logo {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    border-radius: 50%;
+}
+
+.dashboard__center__sec__box h4 {
+    font-size: 24px;
+}
+
+.violet {
+    color: var(--color1);
+}
+
+.yellow {
+    color: rgb(255, 38, 0);
+}
+
+.green {
+    color: rgb(3, 93, 3);
+}
+
+/* Upcoming Homework */
+
+.dashboard__bottom__sec {
+    padding: 20px 40px;
+}
+
+.dashboard__bottom__sec__title,
+.student__messages__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.dashboard__bottom__sec__title button,
+.student__messages__header button {
+    background-color: var(--color1);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.dashboard__bottom__sec__content {
+    padding: 20px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    border-radius: 10px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.upcoming__work {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.upcoming__work > span,
+.student__message__item > span {
+    min-width: 40px;
+    height: 40px;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(195, 197, 245);
+    border-radius: 50%;
+    color: var(--color1);
+}
+
+.upcoming__work__details {
+    flex: 1;
+}
+
+.upcoming__work__details p {
+    color: var(--color1);
+    font-weight: bold;
+}
+
+.upcoming__work__details small {
+    color: #777;
+}
+
+.upcoming__work__time {
+    color: red;
+    font-weight: 600;
+    background-color: rgb(253, 162, 162);
+    border-radius: 20px;
+    padding: 5px 15px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.dashboard__error {
+    color: #dc3545;
+}
+
+/* Recent Messages */
+
+.student__recent__messages {
+    padding: 20px 40px;
+    margin-bottom: 25px;
+}
+
+.student__messages__content {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+.student__message__item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.student__message__item:last-child {
+    border-bottom: none;
+}
+
+.student__message__item h4 {
+    color: var(--color1);
+    margin-bottom: 5px;
+}
+
+.student__message__item p {
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.student__message__item small {
+    color: #888;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    .welcome__sec {
+        padding: 15px 20px;
+    }
+
+    .welcome__sec h1 {
+        font-size: 28px;
+        margin: 10px;
+    }
+
+    .welcome__sec p {
+        font-size: 16px;
+        margin: 10px;
+    }
+
+    .welcome__sec .img {
+        width: 180px;
+        height: 180px;
+    }
+
+    .dashboard__center__sec__box {
+        width: 40%;
+    }
+
+    .dashboard__bottom__sec,
+    .student__recent__messages {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 568px) {
+    .welcome__sec {
+        padding: 15px;
+    }
+
+    .welcome__sec h1 {
+        font-size: 22px;
+    }
+
+    .welcome__sec .img {
+        width: 110px;
+        height: 110px;
+    }
+
+    .dashboard__center__sec__box {
+        width: 80%;
+    }
+
+    .dashboard__bottom__sec__content {
+        padding: 12px;
+    }
+
+    .upcoming__work {
+        flex-wrap: wrap;
+    }
+
+    .upcoming__work__time {
+        margin-left: 55px;
+    }
+
+    .student__message__item {
+        align-items: flex-start;
+    }
+}

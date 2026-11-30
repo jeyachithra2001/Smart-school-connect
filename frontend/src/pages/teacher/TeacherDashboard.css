@@ -1,0 +1,337 @@
+.teacher__dashboard {
+    width: 100%;
+}
+
+/* WELCOME SECTION */
+
+.teacher__welcome {
+    background-color: rgb(208, 180, 244);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 12px;
+}
+
+.teacher__welcome h1 {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 15px;
+    color: rgb(34, 1, 56);
+}
+
+.teacher__welcome p {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 15px;
+    color: rgb(34, 1, 56);
+}
+
+.teacher__welcome__icon {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--color1);
+    font-size: 75px;
+}
+
+/* STATISTICS SECTION */
+
+.teacher__stats {
+    padding: 20px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-evenly;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.teacher__stat__card {
+    width: 21%;
+    min-width: 120px;
+    background-color: white;
+    color: rgb(34, 1, 56);
+    border-radius: 12px;
+    padding: 18px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    box-shadow: rgba(0, 0, 0, 0.12) 0px 3px 8px;
+}
+
+.teacher__stat__icon {
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(240, 230, 255);
+    border-radius: 12px;
+}
+
+.teacher__stat__card h2 {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.teacher__stat__card p {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.teacher-violet {
+    color: var(--color1);
+}
+
+.teacher-purple {
+    color: rgb(120, 55, 220);
+}
+
+.teacher-green {
+    color: rgb(3, 150, 90);
+}
+
+/* RECENT ACTIVITIES */
+
+.teacher__activities {
+    padding: 20px 40px;
+}
+
+.teacher__activities__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.teacher__activities__header h2 {
+    font-size: 22px;
+    color: rgb(34, 1, 56);
+}
+
+.teacher__activities__header button {
+    border: none;
+    background: transparent;
+    color: var(--color1);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.teacher__activities__content {
+    padding: 20px;
+    box-shadow: rgba(0, 0, 0, 0.12) 0px 3px 8px;
+    border-radius: 12px;
+    margin-top: 15px;
+    background-color: white;
+}
+
+.teacher__activity {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 5px;
+}
+
+.teacher__activity__icon {
+    min-width: 40px;
+    height: 40px;
+    font-size: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(240, 230, 255);
+    border-radius: 50%;
+    color: var(--color1);
+}
+
+.teacher__activity p {
+    font-size: 14px;
+    flex: 1;
+    font-weight: 600;
+    color: rgb(34, 1, 56);
+}
+
+.teacher__activity span {
+    font-size: 12px;
+    color: #777;
+    white-space: nowrap;
+}
+
+/* RECENT PARENT REPORTS */
+
+.teacher__reports {
+    padding: 20px 40px;
+    margin-bottom: 25px;
+}
+
+.teacher__reports__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.teacher__reports__header h2 {
+    font-size: 22px;
+    color: rgb(34, 1, 56);
+}
+
+.teacher__reports__header button {
+    border: none;
+    background: transparent;
+    color: var(--color1);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.teacher__reports__content {
+    padding: 15px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: rgba(0, 0, 0, 0.12) 0px 3px 8px;
+}
+
+.teacher__reports__message {
+    padding: 25px;
+    text-align: center;
+    background-color: white;
+    border-radius: 12px;
+    color: #777;
+    box-shadow: rgba(0, 0, 0, 0.12) 0px 3px 8px;
+}
+
+.teacher__reports__error {
+    color: #d32f2f;
+}
+
+.teacher__report__card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    flex-wrap: wrap;
+}
+
+.teacher__report__card:last-child {
+    border-bottom: none;
+}
+
+.teacher__report__details {
+    flex: 1;
+}
+
+.teacher__report__details h3 {
+    font-size: 16px;
+    color: rgb(34, 1, 56);
+    margin-bottom: 8px;
+}
+
+.teacher__report__details p {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 5px;
+}
+
+.teacher__report__status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.teacher__report__status.pending {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.teacher__report__status.reviewed {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.teacher__report__card button {
+    background-color: var(--color1);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 9px 14px;
+    cursor: pointer;
+}
+
+.teacher__report__card button:hover {
+    opacity: 0.9;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media screen and (max-width: 768px) {
+    .teacher__stat__card {
+        width: 40%;
+    }
+
+    .teacher__welcome {
+        padding: 15px 20px;
+    }
+
+    .teacher__welcome h1 {
+        font-size: 26px;
+    }
+
+    .teacher__welcome__icon {
+        width: 100px;
+        height: 100px;
+        font-size: 55px;
+        flex-shrink: 0;
+    }
+
+    .teacher__activities,
+    .teacher__reports {
+        padding: 15px 20px;
+    }
+}
+
+@media screen and (max-width: 568px) {
+    .teacher__stat__card {
+        width: 80%;
+    }
+
+    .teacher__welcome h1 {
+        font-size: 21px;
+    }
+
+    .teacher__welcome__icon {
+        width: 65px;
+        height: 65px;
+        font-size: 35px;
+    }
+
+    .teacher__welcome p {
+        font-size: 13px;
+    }
+
+    .teacher__activities,
+    .teacher__reports {
+        padding: 15px;
+    }
+
+    .teacher__activity {
+        flex-wrap: wrap;
+    }
+
+    .teacher__activity p {
+        min-width: 150px;
+    }
+
+    .teacher__report__card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

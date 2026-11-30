@@ -1,0 +1,118 @@
+.search {
+    background-color: white;
+    margin: 20px 30px;
+    padding: 10px 20px;
+    margin-bottom: 30px;
+    border-radius: 10px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    display: flex;
+    align-items: center;
+}
+.search span {
+    margin-right: 10px;
+}
+.search input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 15px;
+    background: transparent;
+}
+.message__container {
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    padding: 20px 30px;
+    margin: 20px 30px;
+    border-radius: 10px;
+    background-color: white;
+}
+.message {
+    border-bottom: 1px solid rgb(210, 207, 207);
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.message:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+.message__container span {
+    color: var(--color1);
+    width: 40px;
+    height: 40px;
+    background-color: rgb(198, 195, 248);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+.message__left {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    min-width: 0;
+}
+.message__container h4 {
+    font-weight: bold;
+    font-size: 18px;
+}
+.message__container p {
+    font-size: 15px;
+    margin: 8px 0px;
+}
+.message__time {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.message__notify {
+    color: var(--color2);
+}
+.message__unread h4 {
+    font-weight: 700;
+}
+.message__read h4 {
+    font-weight: 500;
+}
+.message__read {
+    opacity: 0.85;
+}
+.message__sender {
+    color: gray;
+    font-size: 12px;
+}
+.message__feedback {
+    text-align: center;
+    padding: 25px;
+    color: gray;
+}
+
+@media (max-width: 576px) {
+
+    .search {
+        margin: 15px;
+    }
+    .message__container {
+        margin: 15px;
+        padding: 15px;
+    }
+    .message {
+        gap: 10px;
+    }
+    .message__left {
+        gap: 10px;
+    }
+    .message__container h4 {
+        font-size: 15px;
+    }
+    .message__container p {
+        font-size: 13px;
+    }
+}

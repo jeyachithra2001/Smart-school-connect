@@ -1,0 +1,27 @@
+Smart School Connect - debugging fixes
+
+Applied fixes:
+1. Firebase auth middleware now checks the Bearer token prefix correctly.
+2. Corrected the teacher progress report controller import path.
+3. Corrected the ParentLayout React component import/rendering.
+4. Corrected the student dashboard API URL (avoids duplicate /api).
+5. Corrected student homework detail and completion API URLs.
+6. Corrected teacher homework API URLs and placed /teacher routes before /:id.
+7. Added required className when creating teacher homework and parent subtasks.
+8. Kept className synchronized when a teacher changes a homework class.
+9. Fixed student dashboard Promise.all, homework type casing, dueToday variable,
+   and MongoDB field selection casing.
+
+Security note:
+The original archive included backend/.env and backend/serviceAccountKey.json.
+They are intentionally omitted from this fixed archive to avoid redistributing
+private database/API credentials and Firebase service-account credentials.
+The .env.example files are templates only. Copy your own private values into
+local .env files, and put your private Firebase service account JSON at:
+backend/serviceAccountKey.json
+
+Install dependencies after extracting:
+- backend: npm install
+- frontend: npm install
+
+Then run backend and frontend in separate terminals.

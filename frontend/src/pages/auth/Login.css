@@ -1,0 +1,255 @@
+.login, .signin{
+    display: flex;
+    height: 100vh;
+}
+.login__left, .signin__left{
+    width: 40%;
+    height: 100%;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    background: linear-gradient(to right, var(--color1), var(--color2));
+}
+.login__left .capLogo,
+.signin__left .capLogo{
+    font-size: 35px;
+}
+.login__left h1,
+.signin__left h1{
+    font-size: 35px;
+    font-weight: bold;
+}
+.login__left img,
+.signin__left img{
+    height: 300px;
+    width: 90%;
+    object-fit: cover;
+    margin: 30px 0px;
+    box-shadow: rgba(0, 0, 0, 0.85) 0px 0px 15px;
+}
+.login__right,
+.signin__right{
+    width: 60%;
+    height: 100%;    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(246, 240, 252);
+}
+.login__container,
+.signin__container{
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 90%;
+    margin: 50px;
+    padding: 50px;
+    color: var(--color1);
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+.login__container h2,
+.signin__container h2{
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 20px;
+}
+.login__container p,
+.signin__container p{
+    font-size: 20px;
+    text-align: center;
+}
+.login__container input,
+.signin__container input{
+    display: block;
+    border: 1px solid black;
+    width: 95%;
+    padding: 8px 10px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+.login__container input:focus,
+.signin__container input:focus{
+    outline: 1.5px solid var(--color2);
+}
+.login__container label,
+.signin__container label{
+    display: block;
+}
+.btn__sec,
+.btn__sec{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    margin-top: 15px;
+    width: 95%;
+    gap: 20px;
+}
+.btn__sec button{ 
+    width: 30%;   
+    background-color: rgb(232, 213, 249);
+    padding: 8px 20px;
+    border-radius: 10px;
+    flex-shrink: 1;
+    margin-top: 10px;
+}
+.login__container button:hover,
+.signin__container button:hover{
+    background-color: var(--color1);
+    color:white;
+}
+.login__container .btn,
+.signin__container .btn{
+    width: 95%;
+    background-color: var(--color1);
+    padding: 10px;
+    color: white;
+    border-radius: 10px;
+}
+.login__container .btn:hover,
+.signin__container .btn:hover{
+    background-color: rgb(188, 118, 249);
+    color: black;
+}
+.login__container .forgetpwd{
+    font-size: 16px;
+    text-align: center;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.login__container .forgetpwd:hover{
+    color: black;
+}
+.login__container .link,
+.signin__container .link{
+    text-align: center;
+    cursor: pointer;
+    font-size: 16px;
+}
+.link span{
+    text-decoration: underline;
+}
+
+/* FORGET PASSWORD  */
+.forget__section{
+    width: 80%;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: white;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+.forget__section h1{
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: var(--color1);
+}
+.forget__container{
+    border: 1px solid rgb(206, 200, 200);
+    padding: 30px;
+}
+.forget_container_p {
+    text-align: center;
+    color: gray;
+    margin-bottom: 20px;
+}
+.forget__container form{
+    display: flex;
+    flex-direction: column;
+}
+.forget__container input{
+    border: 1px solid black;
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 10px;
+}
+.forget__container button{
+    background-color: var(--color1);
+    color: white;
+    margin: 10px 0px;
+    padding: 10px;
+    border-radius: 10px;
+}
+.backToSignin{
+    text-align: center;
+    color: var(--color1);
+    margin-top: 10px;
+}
+.backToSignin span{
+    text-decoration: underline;
+    cursor: pointer;
+}
+/* SELECTED ROLE BUTTON */
+.btn__sec{
+    margin-bottom: 20px;
+}
+.btn__sec button.active {
+    background-color: var(--color1);
+    color: white;
+}
+
+/* LOGIN ERROR MESSAGE */
+.auth__error {
+    color: #d62828 !important;
+    background-color: #fff0f0;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px !important;
+    text-align: left !important;
+    margin: 10px 0;
+}
+
+/* DISABLED LOGIN BUTTON */
+.login__container .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+/* FORGOT PASSWORD ERROR */
+.forget__container .auth__error {
+    color: #d62828;
+    background-color: #fff0f0;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+/* FORGOT PASSWORD SUCCESS */
+.forget__container .auth__success {
+    color: #218838;
+    background-color: #eaf8ee;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+/* DISABLED RESET BUTTON */
+.forget__container button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+@media screen and (max-width:768px) {
+    body{
+        font-size: 16px;
+    }
+    .login__left,
+    .signin__left{
+        display: none;
+    }
+    .login__container,
+    .signin__container{
+        width: 98%;
+    }
+    .login__right,
+    .signin__right{
+        width: 100%;
+    }
+}

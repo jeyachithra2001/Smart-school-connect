@@ -1,0 +1,102 @@
+/* Theme Colors */
+:root {
+  --color1: rgb(58, 5, 107);
+  --color2: rgb(94, 12, 165);
+
+  --sidebar-width: 20%;
+  --navbar-height: 70px;
+}
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: #f8fafc;
+}
+.container{
+    margin-top: 60px;
+} 
+
+/* Main Application Layout */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Sidebar */
+.sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  bottom: 0%;
+  flex-shrink: 1;
+  background: linear-gradient(
+    180deg,
+    var(--color1),
+    var(--color2)
+  );
+}
+
+/* Main Content */
+.main-layout {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+}
+
+/* Navbar */
+.common-navbar {
+  width: 100%;
+  min-height: var(--navbar-height);
+}
+
+/* Every Page Content */
+.page-content {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+
+/* Common Heading */
+.page-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--color1);
+}
+
+/* Common Button */
+.common-btn {
+  padding: 10px 20px;
+  background: var(--color1);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.common-btn:hover {
+  background: var(--color2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 20%;
+  }
+}

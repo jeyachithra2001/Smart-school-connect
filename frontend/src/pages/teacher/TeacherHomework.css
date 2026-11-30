@@ -1,0 +1,124 @@
+.teacher__homework {
+    padding: 25px;
+}
+.teacher__homework__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+.teacher__homework__header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+.teacher__homework__header p {
+    color: gray;
+    margin-top: 15px;
+}
+.create__homework__btn,
+.homework__form__actions button {
+    background-color: var(--color1);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.homework__filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+.homework__filters select,
+.homework__form input,
+.homework__form select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+}
+.homework__card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.homework__card h3 {
+    margin-bottom: 10px;
+}
+.homework__card p {
+    color: gray;
+    margin-top: 5px;
+}
+.homework__card-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.homework__card__actions button {
+    border: none;
+    background-color: #eee5ff;
+    color: var(--color1);
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.homework__status {
+    color: green;
+    background-color: #e2f8e8;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+.homework__form {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.homework__form h2 {
+    margin-bottom: 10px;
+}
+.homework__form__actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+.homework__form__actions button[type="button"] {
+    background-color: #777;
+}
+.no__homework {
+    text-align: center;
+    padding: 30px;
+    color: gray;
+}
+
+@media (max-width: 600px) {
+    .teacher__homework {
+        padding: 15px;
+    }
+    .teacher__homework__header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .homework__filters {
+        flex-direction: column;
+    }
+    .homework__card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .homework__card__actions {
+        flex-wrap: wrap;
+    }
+}

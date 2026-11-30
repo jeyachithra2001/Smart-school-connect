@@ -1,0 +1,264 @@
+.parent-messages-page {
+    padding: 25px;
+    min-height: 100vh;
+    background: #f8f7fc;
+}
+
+/* HEADER */
+
+.parent-messages-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.parent-messages-header h2 {
+    font-size: 26px;
+    color: #30245f;
+    margin: 0 0 8px;
+}
+
+.parent-messages-header p {
+    color: #777;
+    margin: 0;
+}
+
+.message-count {
+    background: #eee9ff;
+    color: #6846c7;
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* MAIN CONTAINER */
+
+.parent-messages-container {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* MESSAGE LIST */
+
+.parent-message-list,
+.parent-message-details {
+    background: #fff;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.parent-message-list h3 {
+    color: #30245f;
+    margin: 0 0 18px;
+}
+
+.parent-message-card {
+    padding: 15px;
+    border: 1px solid #eeeaf5;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.parent-message-card:hover {
+    border-color: #8b6ce0;
+    background: #faf9ff;
+}
+
+.parent-message-card.active {
+    border-color: #7652cf;
+    background: #f4f0ff;
+}
+
+.message-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.message-card-top strong {
+    color: #30245f;
+    font-size: 14px;
+}
+
+.parent-message-card h4 {
+    color: #444;
+    font-size: 15px;
+    margin: 12px 0 7px;
+}
+
+.parent-message-card p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 10px;
+}
+
+.parent-message-card small {
+    color: #999;
+    font-size: 12px;
+}
+
+.unread-badge {
+    background: #eee8ff;
+    color: #6846c7;
+    padding: 4px 9px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.empty-messages {
+    color: #888;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+/* MESSAGE DETAILS */
+
+.parent-message-details {
+    min-height: 450px;
+}
+
+.select-message {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+    text-align: center;
+}
+
+.select-message h3 {
+    color: #30245f;
+    margin-bottom: 20px;
+}
+
+.select-message p {
+    color: #888;
+}
+
+.message-details-header {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+.message-details-header h3 {
+    color: #30245f;
+    margin-top: 0;
+}
+
+.message-details-header p {
+    color: #777;
+    font-size: 14px;
+}
+
+.message-content {
+    color: #555;
+    line-height: 1.8;
+    padding: 22px 0;
+    white-space: pre-wrap;
+}
+
+/* REPLY SECTION */
+
+.parent-reply-section {
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.parent-reply-section h4 {
+    color: #30245f;
+    margin-top: 0;
+}
+
+.parent-reply-section textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    padding: 13px;
+    font-size: 14px;
+    resize: vertical;
+    outline: none;
+    font-family: inherit;
+}
+
+.parent-reply-section textarea:focus {
+    border-color: #7652cf;
+}
+
+.parent-reply-section button {
+    margin-top: 12px;
+    padding: 11px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #7652cf;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.parent-reply-section button:hover {
+    background: #5f3eaf;
+}
+
+.parent-reply-section button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ERROR */
+
+.message-error {
+    background: #fff0f0;
+    color: #c0392b;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .parent-messages-container {
+        grid-template-columns: 1fr;
+    }
+
+    .parent-message-details {
+        min-height: 350px;
+    }
+}
+
+@media (max-width: 576px) {
+    .parent-messages-page {
+        padding: 15px;
+    }
+
+    .parent-messages-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .parent-messages-header h2 {
+        font-size: 22px;
+    }
+
+    .parent-message-list,
+    .parent-message-details {
+        padding: 15px;
+    }
+
+    .parent-reply-section button {
+        width: 100%;
+    }
+}
