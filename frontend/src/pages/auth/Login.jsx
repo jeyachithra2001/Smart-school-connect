@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import schoolImg from "../../assets/schoolImg.jpg";
 import { loginUser } from "../../services/authServices";
-import "../../pages/auth/login.css";
+import "./Login.css";
 
 function Login() {
     const navigate = useNavigate();
