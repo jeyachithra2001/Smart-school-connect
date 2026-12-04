@@ -1,7 +1,7 @@
 const dotenv = require("dotenv")
 dotenv.config()
 
-const express = require("express") 
+const express = require("express")
 const cors = require("cors")
 const connectDB = require("./config/db")
 const authRoutes = require("./routes/authRoutes")
@@ -19,19 +19,18 @@ const teacherDashboardRoutes = require("./routes/teacherDashboardRoutes")
 
 const app = express()
 
-const corsOption = {
-    origin: ["http://localhost:5173", "https://smart-school-connect-pi.vercel.app"],
-    methods : ["GET", "POST","PUT", "DELETE", "PATCH"],
-    allowedHeaders : ["Content-Type", "Authorization"] ,
+app.use(cors({
+    origin: ["http://localhost:5173", "http://localhost:5174", process.env.VERCEL__DOMAIN],
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+    allowedHeaders: ["Content-Type", "Authorization"],
     credentials: true
 }
-
-app.use(cors(corsOption))
+))
 
 app.use(express.json())
 
 app.use("/api/auth", authRoutes),
-app.use("/api/student", studentRoutes)
+    app.use("/api/student", studentRoutes)
 app.use("/api/student/homework", homeworkRoutes)
 app.use("/api/student/messages", messageRoutes)
 app.use("/api/student/ai", aiRoutes)
@@ -44,23 +43,23 @@ app.use("/api/notifications", notificationRoutes)
 app.use("/api/teacher/dashboard", teacherDashboardRoutes)
 app.use("/api/teacher/ai", teacherAIRoutes)
 
-app.get("/",(req,res)=>{
-    res.status(200).json({success: true, message:"Smart school connect backend is running"})
+app.get("/", (req, res) => {
+    res.status(200).json({ success: true, message: "Smart school connect backend is running" })
 })
 
-app.get("/api/health",(req,res)=>{
-    res.status(200).json({success: true, message:"Backend is working", database: "Check mongodb connection in terminal"})
+app.get("/api/health", (req, res) => {
+    res.status(200).json({ success: true, message: "Backend is working", database: "Check mongodb connection in terminal" })
 })
 
 const startServer = async () => {
-    try{
+    try {
         await connectDB()
         const PORT = process.env.PORT || 5000
-        app.listen(PORT , () => console.log(`Server running in port ${PORT}`))
-    } catch (error){
-        console.log("Server startup failed: ",error.message)
+        app.listen(PORT, () => console.log(`Server running in port ${PORT}`))
+    } catch (error) {
+        console.log("Server startup failed: ", error.message)
         process.exit(1)
     }
-} 
+}
 
 startServer()
