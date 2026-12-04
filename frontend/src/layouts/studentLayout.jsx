@@ -3,7 +3,7 @@ import StudentSidebar from "../components/StudentSidebar";
 import Navbar from "../components/Navbar";
 
 function StudentLayout(){
-    return(
+    return( 
         <div className="app-layout">
             <StudentSidebar/>
             <div className="main-layout">

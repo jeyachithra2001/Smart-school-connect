@@ -1,4 +1,4 @@
-const admin = require("../config/firebaseAdmin");
+const admin = require("../config/firebaseAdmin"); 
 
 const verifyToken = async (req, res, next) => {
     try {

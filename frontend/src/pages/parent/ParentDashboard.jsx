@@ -93,30 +93,16 @@ function ParentDashboard() {
                             <div className="child__card" key={child._id}>
 
                                 <h3>{child.name}</h3>
-
-                                <p>
-                                    <strong>Grade:</strong>{" "}
-                                    {child.grade || "Not assigned"}
-                                </p>
-
-                                <p>
-                                    <strong>Section:</strong>{" "}
-                                    {child.section || "Not assigned"}
-                                </p>
-
-                                <p>
-                                    <strong>Teacher:</strong>{" "}
-                                    {child.teacher?.name || "Not assigned"}
-                                </p>
+                                <p><strong>Grade:</strong>{" "} {child.grade || "Not assigned"}</p>
+                                <p><strong>Section:</strong>{" "} {child.section || "Not assigned"} </p>
+                                <p><strong>Teacher:</strong>{" "} {child.teacher?.name || "Not assigned"}</p>
 
                             </div>
                         ))}
 
                     </div>
                 ) : (
-                    <p className="dashboard__message">
-                        No linked children found
-                    </p>
+                    <p className="dashboard__message"> No linked children found</p>
                 )}
 
             </div>
@@ -128,27 +114,14 @@ function ParentDashboard() {
 
                 {dashboard?.recentHomework?.length > 0 ? (
                     <div className="parent__homework__list">
-
                         {dashboard.recentHomework.map((task) => (
                             <div className="homework__item" key={task._id}>
-
                                 <h4>{task.title}</h4>
-
-                                <p>
-                                    <strong>Subject:</strong>{" "}
-                                    {task.subject || "Not specified"}
-                                </p>
-
-                                <p>
-                                    <strong>Student:</strong>{" "}
-                                    {task.studentId?.name || "Unknown"}
-                                </p>
-
+                                <p> <strong>Subject:</strong>{" "} {task.subject || "Not specified"}</p>
+                                <p><strong>Student:</strong>{" "} {task.studentId?.name || "Unknown"}</p>
                                 <p>
                                     <strong>Status:</strong>{" "}
-                                    <span className={`homework__status ${task.status}`}>
-                                        {task.status}
-                                    </span>
+                                    <span className={`homework__status ${task.status}`}> {task.status} </span>
                                 </p>
 
                             </div>

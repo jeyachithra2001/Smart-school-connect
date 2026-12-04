@@ -1,4 +1,4 @@
-const ProgressReport = require("../models/ProgressReport");
+const ProgressReport = require("../models/ProgressReport"); 
 const User = require("../models/User");
 const Class = require("../models/Class");
 const Notification = require("../models/Notification")

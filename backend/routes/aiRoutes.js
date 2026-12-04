@@ -6,4 +6,4 @@ const {generateAnswer} = require("../controllers/aiController")
 //STUDENT AI ASSISTANT API
 router.post("/", verifyToken, generateAnswer)
 
-module.exports = router
+module.exports = router 

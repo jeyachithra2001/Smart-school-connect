@@ -48,7 +48,7 @@ const userSchema = new mongoose.Schema({
         default : ""
     },
     isActive : {
-        type : Boolean,
+        type : Boolean, 
         default : true
     }
 },

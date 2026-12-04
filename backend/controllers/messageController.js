@@ -119,12 +119,7 @@ const sendClassMessage = async (req, res) => {
             });
         }
 
-        if (
-            !classId ||
-            !mongoose.Types.ObjectId.isValid(classId) ||
-            !title?.trim() ||
-            !content?.trim()
-        ) {
+        if (!classId || !mongoose.Types.ObjectId.isValid(classId) || !title?.trim() || !content?.trim()) {
             return res.status(400).json({
                 success: false,
                 message: "Please provide class, title and message"
@@ -340,11 +335,7 @@ const sendParentReply = async (req, res) => {
         const { messageId } = req.params;
         const { content } = req.body;
 
-        if (
-            !messageId ||
-            !mongoose.Types.ObjectId.isValid(messageId) ||
-            !content?.trim()
-        ) {
+        if (!messageId || !mongoose.Types.ObjectId.isValid(messageId) || !content?.trim()) {
             return res.status(400).json({
                 success: false,
                 message: "Valid message ID and reply content are required"

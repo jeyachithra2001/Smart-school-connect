@@ -52,14 +52,9 @@ function StudentDashboard() {
             {/* Welcome Section */}
             <section className="welcome__sec">
                 <div>
-                    <h1>
-                        <span>Welcome back, </span>
-                        {studentName}! 🎉
-                    </h1>
-
+                     <h1><span>Welcome back, </span>{studentName}! 🎉</h1>
                     <p>Here's your school overview</p>
                 </div>
-
                 <div className="img">
                     <img src={Girl} alt="Student welcome illustration" />
                 </div>
@@ -69,37 +64,25 @@ function StudentDashboard() {
             <section className="dashboard__center__sec">
 
                 <div className="dashboard__center__sec__box">
-                    <p className="box__logo violet">
-                        <i className="fa-solid fa-book-open-reader"></i>
-                    </p>
-
+                    <p className="box__logo violet"> <i className="fa-solid fa-book-open-reader"></i></p>
                     <h4>{loading ? "..." : openTasks}</h4>
                     <p>Open Tasks</p>
                 </div>
 
                 <div className="dashboard__center__sec__box">
-                    <p className="box__logo yellow">
-                        <i className="fa-solid fa-calendar"></i>
-                    </p>
-
+                    <p className="box__logo yellow"> <i className="fa-solid fa-calendar"></i></p>
                     <h4>{loading ? "..." : dueToday}</h4>
                     <p>Due Today</p>
                 </div>
 
                 <div className="dashboard__center__sec__box">
-                    <p className="box__logo violet">
-                        <i className="fa-solid fa-envelope"></i>
-                    </p>
-
+                    <p className="box__logo violet"><i className="fa-solid fa-envelope"></i></p>
                     <h4>{loading ? "..." : unreadMessages}</h4>
                     <p>Unread Messages</p>
                 </div>
 
                 <div className="dashboard__center__sec__box">
-                    <p className="box__logo green">
-                        <i className="fa-solid fa-square-check"></i>
-                    </p>
-
+                    <p className="box__logo green"><i className="fa-solid fa-square-check"></i></p>
                     <h4>{loading ? "..." : `${attendance}%`}</h4>
                     <p>Attendance</p>
                 </div>
@@ -110,13 +93,8 @@ function StudentDashboard() {
             <section className="dashboard__bottom__sec">
 
                 <div className="dashboard__bottom__sec__title">
-                    <h2 className="page-title">
-                        Upcoming Homework
-                    </h2>
-
-                    <button onClick={() => navigate("/student/homework")}>
-                        View All ➜
-                    </button>
+                    <h2 className="page-title"> Upcoming Homework</h2>
+                    <button onClick={() => navigate("/student/homework")}> View All ➜ </button>
                 </div>
 
                 <div className="dashboard__bottom__sec__content">
@@ -126,21 +104,17 @@ function StudentDashboard() {
                     ) : error ? (
                         <p className="dashboard__error">{error}</p>
                     ) : upcomingTasks.length > 0 ? (
-
                         upcomingTasks.map((task) => (
                             <div key={task._id} className="upcoming__work">
 
-                                <span>
-                                    <i className="fa-solid fa-book-open-reader"></i>
-                                </span>
+                                <span><i className="fa-solid fa-book-open-reader"></i></span>
 
                                 <div className="upcoming__work__details">
                                     <p>{task.title}</p>
                                     <small>{task.subject || "Homework"}</small>
                                 </div>
 
-                                <p className="upcoming__work__time">
-                                    Due{" "}
+                                <p className="upcoming__work__time"> Due{" "}
                                     {task.dueDate
                                         ? new Date(task.dueDate).toLocaleDateString()
                                         : "No deadline"}
@@ -148,11 +122,9 @@ function StudentDashboard() {
 
                             </div>
                         ))
-
                     ) : (
                         <p className="no-homework">No upcoming homework available</p>
                     )}
-
                 </div>
             </section>
 
@@ -160,11 +132,8 @@ function StudentDashboard() {
             <section className="student__recent__messages">
 
                 <div className="student__messages__header">
-                    <h2 className="page-title">Recent Messages</h2>
-
-                    <button onClick={() => navigate("/student/message")}>
-                        View All ➜
-                    </button>
+                     <h2 className="page-title">Recent Messages</h2>
+                    <button onClick={() => navigate("/student/message")}> View All ➜</button>
                 </div>
 
                 <div className="student__messages__content">
@@ -174,32 +143,17 @@ function StudentDashboard() {
                     ) : error ? (
                         <p className="dashboard__error">{error}</p>
                     ) : recentMessages.length > 0 ? (
-
                         recentMessages.map((message) => (
-                            <div
-                                className="student__message__item"
-                                key={message._id}
-                            >
-                                <span>
-                                    <i className="fa-solid fa-envelope"></i>
-                                </span>
+                            <div className="student__message__item" key={message._id}>
+                                <span> <i className="fa-solid fa-envelope"></i> </span>
 
                                 <div>
-                                    <h4>
-                                        {message.title || "New Message"}
-                                    </h4>
-
-                                    <p>
-                                        {message.content || "No message content"}
-                                    </p>
-
-                                    <small>
-                                        From: {message.senderId?.name || "School"}
-                                    </small>
+                                    <h4> {message.title || "New Message"} </h4>
+                                    <p> {message.content || "No message content"} </p>
+                                    <small> From: {message.senderId?.name || "School"} </small>
                                 </div>
                             </div>
                         ))
-
                     ) : (
                         <p>No recent messages available</p>
                     )}

@@ -1,4 +1,4 @@
-import api from "./api";
+import api from "./api"; 
 
 // Get teacher classes
 export const getTeacherClasses = async () => {

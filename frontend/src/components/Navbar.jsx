@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import {
-    getTeacherNotifications,
-    markNotificationAsRead
-} from "../services/notificationServices";
+import { getTeacherNotifications, markNotificationAsRead} from "../services/notificationServices";
 import "./Navbar.css";
 
 function Navbar() {
@@ -20,17 +17,12 @@ function Navbar() {
 
     // FETCH TEACHER NOTIFICATIONS
     useEffect(() => {
-
         if (!isTeacherPage) return;
-
         let isMounted = true;
-
         const fetchNotifications = async () => {
             try {
                 setNotificationError("");
-
                 const data = await getTeacherNotifications();
-
                 if (isMounted && data.success) {
                     setNotifications(data.notifications || []);
                     setUnreadCount(data.unreadCount || 0);
@@ -55,7 +47,6 @@ function Navbar() {
 
     // MARK NOTIFICATION AS READ
     const handleNotificationClick = async (notificationId) => {
-
         try {
             const selectedNotification = notifications.find(
                 (item) => item._id === notificationId
@@ -64,11 +55,8 @@ function Navbar() {
             if (!selectedNotification) return;
 
             if (!selectedNotification.isRead) {
-
                 const data = await markNotificationAsRead(notificationId);
-
                 if (!data.success) return;
-
                 setNotifications((prev) =>
                     prev.map((item) =>
                         item._id === notificationId
@@ -76,7 +64,6 @@ function Navbar() {
                             : item
                     )
                 );
-
                 setUnreadCount((prev) => Math.max(0, prev - 1));
             }
 
@@ -99,22 +86,10 @@ function Navbar() {
     return (
         <div className="notification__wrapper">
 
-            <button
-                type="button"
-                className="notification__bell"
-                onClick={() =>
-                    setShowNotifications((prev) => !prev)
-                }
-                aria-label={`Notifications, ${unreadCount} unread`}
-                aria-expanded={showNotifications}
-            >
+            <button type="button" className="notification__bell" onClick={() => setShowNotifications((prev) => !prev)}
+                aria-label={`Notifications, ${unreadCount} unread`} aria-expanded={showNotifications}>
                 <span>🔔</span>
-
-                {unreadCount > 0 && (
-                    <span className="notification__count">
-                        {unreadCount}
-                    </span>
-                )}
+                {unreadCount > 0 && ( <span className="notification__count">{unreadCount}</span>)}
             </button>
 
             {showNotifications && (
@@ -124,10 +99,7 @@ function Navbar() {
                     <h3>Notifications</h3>
 
                     {notificationError && (
-                        <p className="notification__error">
-                            {notificationError}
-                        </p>
-                    )}
+                        <p className="notification__error"> {notificationError}</p>)}
 
                     {notifications.length === 0 ? (
 
@@ -139,35 +111,20 @@ function Navbar() {
 
                         notifications.map((notification) => (
 
-                            <button
-                                type="button"
-                                key={notification._id}
-                                className={`notification__item ${
-                                    !notification.isRead ? "unread" : ""
-                                }`}
-                                onClick={() =>
-                                    handleNotificationClick(notification._id)
-                                }
-                            >
-
+                            <button type="button" key={notification._id}
+                                className={`notification__item ${ !notification.isRead ? "unread" : ""}`}
+                                onClick={() => handleNotificationClick(notification._id)}>
                                 <h4>{notification.title}</h4>
-
                                 <p>{notification.message}</p>
-
                                 <small>
-                                    {new Date(
-                                        notification.createdAt
-                                    ).toLocaleDateString()}
+                                    {new Date( notification.createdAt).toLocaleDateString()}
                                 </small>
-
                             </button>
-
                         ))
                     )}
 
                 </div>
             )}
-
         </div>
     );
 }

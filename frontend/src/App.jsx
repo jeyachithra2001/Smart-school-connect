@@ -1,4 +1,4 @@
-import Login from "./pages/auth/Login"
+import Login from "./pages/auth/Login" 
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 import StudentLayout from "./layouts/studentLayout"
 import StudentDashboard from "./pages/student/StudentDashboard"

@@ -172,10 +172,7 @@ function ParentAIAssistant() {
 
             <div className="parent__ai__header">
                 <h2 className="page-title">Parent AI Assistant</h2>
-                <p>
-                    Create and share your child's homework
-                    progress report with the teacher.
-                </p>
+                <p> Create and share your child's homework progress report with the teacher.</p>
             </div>
 
             <div className="parent__ai__form">
@@ -183,9 +180,7 @@ function ParentAIAssistant() {
                 <select value={selectedChild} onChange={(e) => setSelectedChild(e.target.value)} disabled={loading}>
                     <option value="">{loading ? "Loading Children..." : "Choose Child"}</option>
                     {children.map((child) => (
-                        <option key={child._id} value={child._id}>
-                            {child.name}
-                        </option>
+                        <option key={child._id} value={child._id}> {child.name}</option>
                     ))}
                 </select>
 

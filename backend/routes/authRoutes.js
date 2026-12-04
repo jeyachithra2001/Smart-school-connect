@@ -1,4 +1,4 @@
-const express = require("express")
+const express = require("express") 
 const router = express.Router()
 const verifyToken = require("../middleware/authMiddleware")
 const {registeredUser, getStudentProfile,getLoggedInProfile, verifyLogin} = require("../controllers/authController")

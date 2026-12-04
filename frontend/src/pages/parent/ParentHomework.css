@@ -6,7 +6,7 @@
     box-sizing: border-box;
 }
 
-/* PAGE HEADER */
+/* PAGE HEADER */ 
 .parent__homework__header {
     display: flex;
     justify-content: space-between;

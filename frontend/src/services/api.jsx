@@ -6,7 +6,7 @@ const api = axios.create({
     headers: {
         "Content-Type": "application/json"
     }
-})
+}) 
 
 //AUTOMATICALLY ATTATCH FIREBASE TOKEN
 api.interceptors.request.use(async (config) => {

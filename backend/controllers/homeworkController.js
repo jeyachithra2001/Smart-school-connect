@@ -4,7 +4,7 @@ const Homework = require("../models/Homework")
 const Class = require("../models/Class")
 
 
-//HELPER FUNCTION TO FIND LOOGED IN STUDENT
+//FIND LOOGED IN STUDENT
 const findStudent = async (req,res) => {
     return await User.findOne({firebaseUid: req.firebaseUser.uid, role: "student", isActive: true})
 }
@@ -356,7 +356,6 @@ const updateTeacherHomework = async (req, res) => {
             }
 
             homework.classId = selectedClass._id;
-            homework.className = selectedClass.className;
             homework.className = selectedClass.className;
         }
 

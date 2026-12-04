@@ -3,7 +3,7 @@
     color: white;
     padding: 15px;
 }
-.menu__item:hover {
+.menu__item:hover { 
     background-color: rgb(124, 4, 253);
 }
 .sidebar__top {

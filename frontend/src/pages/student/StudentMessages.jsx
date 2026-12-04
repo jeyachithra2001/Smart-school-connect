@@ -10,7 +10,6 @@ function StudentMessages() {
     const [error, setError] = useState("")
     const [selectedId, setSelectedId] = useState(null)
 
-
     // Fetch messages from MongoDB
     const fetchMessages = async () => {
         try {
@@ -37,9 +36,7 @@ function StudentMessages() {
 
     // Mark message as read
     const handleMessageClick = async (message) => {
-
         setSelectedId(message._id);
-
         if (message.isRead) return;
 
         // Update UI immediately
@@ -115,8 +112,7 @@ function StudentMessages() {
                 <span>🔍︎</span>
                 <input
                     type="text" placeholder="Search Messages..." value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                />
+                    onChange={(e) => setSearch(e.target.value)}/>
             </div>
 
             {/* Messages */}
@@ -127,8 +123,7 @@ function StudentMessages() {
                     <p className="message__feedback">{error}</p>
                 ) : filteredMessages.length > 0 ? (
                     filteredMessages.map((message) => (
-                        <div
-                            key={message._id}
+                        <div key={message._id}
                             className={`message ${message.isRead ? "message_read" : "message_unread"}`}
                             onClick={() => handleMessageClick(message)}>
                             <div className="message__left">

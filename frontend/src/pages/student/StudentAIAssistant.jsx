@@ -6,7 +6,6 @@ import { askAI } from "../../services/aiServices";
 function StudentAIAssistant() {
 
     const [question, setQuestion] = useState("");
-
     const [messages, setMessages] = useState([
         {
             sender: "ai",
@@ -26,9 +25,7 @@ function StudentAIAssistant() {
     // SEND QUESTION TO AI
     const handleSend = async (e) => {
         e.preventDefault();
-
         const userQuestion = question.trim();
-
         if (!userQuestion || loading) return;
 
         setMessages((prev) => [
@@ -110,12 +107,8 @@ function StudentAIAssistant() {
             <div className="ai__suggestions">
 
                 {suggestions.map((item, index) => (
-                    <button
-                        key={index}
-                        type="button"
-                        onClick={() => handleSuggestion(item)}
-                        disabled={loading}
-                    >
+                    <button key={index} type="button" onClick={() => handleSuggestion(item)}
+                        disabled={loading}>
                         {item}
                     </button>
                 ))}
@@ -126,50 +119,28 @@ function StudentAIAssistant() {
 
                 {messages.map((message, index) => (
 
-                    <div
-                        key={index}
-                        className={`ai__message__row ${
-                            message.sender === "user"
-                                ? "user__row"
-                                : "bot__row"
-                        }`}
-                    >
+                    <div key={index} className={`ai__message__row ${ message.sender === "user" ? "user__row"
+                                : "bot__row"}`}>
 
                         {message.sender === "ai" && (
                             <div className="ai__bot__icon">🤖</div>
                         )}
 
-                        <div
-                            className={`ai__message ${
-                                message.sender === "user"
-                                    ? "user__message"
-                                    : "bot__message"
-                            }`}
-                        >
+                        <div className={`ai__message ${ message.sender === "user" ? "user__message" : "bot__message"}`}>
                             {message.text}
-
                             {message.provider && (
-                                <small className="ai__provider">
-                                    Powered by {
-                                        message.provider === "groq"
-                                            ? "Groq"
-                                            : "Gemini"
-                                    }
-                                </small>
+                                <small className="ai__provider"> Powered by { message.provider === "groq" ? "Groq"
+                                            : "Gemini"}</small>
                             )}
-
                         </div>
 
                     </div>
-
                 ))}
 
                 {loading && (
                     <div className="ai__message__row bot__row">
                         <div className="ai__bot__icon">🤖</div>
-                        <div className="ai__message bot__message">
-                            Thinking...
-                        </div>
+                        <div className="ai__message bot__message"> Thinking...</div>
                     </div>
                 )}
 
@@ -179,37 +150,18 @@ function StudentAIAssistant() {
 
             </div>
 
-            <form
-                className="ai__input__area"
-                onSubmit={handleSend}
-            >
+            <form className="ai__input__area" onSubmit={handleSend}>
 
-                <input
-                    type="text"
-                    placeholder="Type your question..."
-                    value={question}
-                    onChange={(e) => setQuestion(e.target.value)}
-                    disabled={loading}
-                />
+                <input type="text" placeholder="Type your question..." value={question}
+                    onChange={(e) => setQuestion(e.target.value)} disabled={loading}/>
 
-                <button
-                    type="submit"
-                    aria-label="Send message"
-                    disabled={loading || !question.trim()}
-                >
+                <button type="submit" aria-label="Send message" disabled={loading || !question.trim()}>
                     <i className="fa-solid fa-paper-plane"></i>
                 </button>
 
-                <button
-                    type="button"
-                    onClick={handleClear}
-                    disabled={loading}
-                >
-                    Clear
-                </button>
+                <button type="button" onClick={handleClear} disabled={loading}> Clear </button>
 
             </form>
-
         </div>
     );
 }

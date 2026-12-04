@@ -72,10 +72,7 @@ function ParentMessages() {
             setSending(true);
             setError("");
 
-            await sendParentReply(
-                selectedMessage._id,
-                reply.trim()
-            );
+            await sendParentReply( selectedMessage._id, reply.trim());
 
             setReply("");
             alert("Reply sent successfully!");
@@ -97,16 +94,13 @@ function ParentMessages() {
 
     return (
         <div className="parent-messages-page">
-
             <div className="parent-messages-header">
                 <div>
                     <h2>Messages</h2>
                     <p>Communicate with your child's teachers</p>
                 </div>
 
-                <span className="message-count">
-                    {messages.length} Messages
-                </span>
+                <span className="message-count"> {messages.length} Messages</span>
             </div>
 
             {error && (
@@ -147,10 +141,7 @@ function ParentMessages() {
                                 </div>
 
                                 <h4>{message.title}</h4>
-
-                                <p>
-                                    {message.content}
-                                </p>
+                                <p> {message.content}</p>
 
                                 <small>
                                     {new Date(message.createdAt).toLocaleDateString()}
@@ -185,17 +176,9 @@ function ParentMessages() {
                             <div className="parent-reply-section">
                                 <h4>Reply to Teacher</h4>
 
-                                <textarea
-                                    value={reply}
-                                    onChange={(e) => setReply(e.target.value)}
-                                    placeholder="Type your reply..."
-                                    rows="5"
-                                />
+                                <textarea value={reply} onChange={(e) => setReply(e.target.value)} placeholder="Type your reply..." rows="5"/>
 
-                                <button
-                                    onClick={handleSendReply}
-                                    disabled={sending}
-                                >
+                                <button onClick={handleSendReply} disabled={sending}>
                                     {sending ? "Sending..." : "Send Reply"}
                                 </button>
                             </div>

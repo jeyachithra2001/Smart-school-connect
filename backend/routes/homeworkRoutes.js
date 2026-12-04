@@ -8,7 +8,7 @@ const {
     createTeacherHomework,
     getTeacherHomework,
     updateTeacherHomework,
-    deleteTeacherHomework
+    deleteTeacherHomework 
 } = require("../controllers/homeworkController")
 
 // GET ALL OR FILTERED STUDENT HOMEWORK

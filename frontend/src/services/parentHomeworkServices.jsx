@@ -1,5 +1,5 @@
 import api from "./api";
-
+ 
 //GET TEACHER HOMEWORK FOR LINKED CHILDREN
 export const getParentHomework = async () => {
     const response = await api.get("/parent/homework")

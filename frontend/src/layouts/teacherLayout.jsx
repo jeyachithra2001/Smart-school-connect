@@ -2,7 +2,7 @@ import { Outlet } from "react-router-dom";
 import TeacherSidebar from "../components/teacherSidebar"
 import Navbar from "../components/Navbar";
 
-function TeacherLayout(){
+function TeacherLayout(){ 
     return(
         <div className="app-layout">
             <TeacherSidebar/>

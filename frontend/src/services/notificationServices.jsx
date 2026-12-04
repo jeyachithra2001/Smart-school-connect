@@ -8,9 +8,6 @@ export const getTeacherNotifications = async () => {
 
 // MARK AS READ
 export const markNotificationAsRead = async (notificationId) => {
-  const response = await api.patch(
-    `/notifications/teacher/${notificationId}/read`
-  );
-
+  const response = await api.patch(`/notifications/teacher/${notificationId}/read`);
   return response.data;
 };

@@ -1,6 +1,6 @@
 .teacher-ai-page {
     padding: 25px;
-}
+} 
 .teacher-ai-header {
     margin-bottom: 25px;
 }
@@ -88,6 +88,11 @@
 .clear-ai-btn {
     background-color: #eee;
     color: #333;
+}
+.teacher-ai-success{
+    color: green;
+    margin-top: 15px;
+    font-size: 14px;
 }
 .teacher-ai-feedback {
     margin-top: 15px;

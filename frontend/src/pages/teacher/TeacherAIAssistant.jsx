@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import "./TeacherAIAssistant.css";
-
+import {generateTeacherMessage} from "../../services/teacherAIService"
 import {
     getTeacherProgressReports,
     markProgressReportReviewed
@@ -11,7 +11,8 @@ function TeacherAIAssistant() {
     const [generatedMessage, setGeneratedMessage] = useState("");
 
     const [loading, setLoading] = useState(false);
-    const [error, setError] = useState("");
+    const [error, setError] = useState(""); 
+    const [success, setSuccess] = useState("")
 
     // REPORT STATES
     const [reports, setReports] = useState([]);
@@ -21,34 +22,47 @@ function TeacherAIAssistant() {
 
     // GENERATE MESSAGE
     const handleGenerate = async () => {
-        if (!prompt.trim()) {
-            setError("Please enter your message or instructions.");
-            return;
+    if (!prompt.trim()) {
+        setError("Please enter your message or instructions.");
+        return;
+    }
+
+    try {
+        setLoading(true);
+        setError("")
+        setSuccess("");
+        setGeneratedMessage("");
+
+        const data = await generateTeacherMessage(prompt.trim());
+
+        if (data.success) {
+            setGeneratedMessage(data.generatedMessage);
+        } else {
+            setError(data.message || "Unable to generate message");
         }
 
-        try {
-            setLoading(true);
-            setError("");
+    } catch (error) {
+        console.error("AI message generation error:", error);
 
-            // Temporary response until real AI integration
-            setGeneratedMessage(
-                `Dear Parents,\n\n${prompt.trim()}\n\nThank you for your support.\n\nRegards,\nTeacher`
-            );
+        setError(
+            error.response?.data?.message ||
+            "Unable to generate message. Please try again."
+        );
 
-        } catch (error) {
-            setError("Unable to generate message. Please try again.");
-        } finally {
-            setLoading(false);
-        }
-    };
+    } finally {
+        setLoading(false);
+    }
+};
 
     // COPY GENERATED MESSAGE
     const handleCopy = async () => {
         try {
             await navigator.clipboard.writeText(generatedMessage);
-            setError("Message copied successfully!");
+            setSuccess("Message copied successfully!");
+            setError("")
         } catch {
             setError("Unable to copy message.");
+            setSuccess("")
         }
     };
 
@@ -57,6 +71,7 @@ function TeacherAIAssistant() {
         setPrompt("");
         setGeneratedMessage("");
         setError("");
+        setSuccess("")
     };
 
     // FETCH PROGRESS REPORTS
@@ -163,35 +178,27 @@ function TeacherAIAssistant() {
 
                     <label>Enter your message or instructions</label>
 
-                    <textarea
-                        rows="6"
-                        value={prompt}
+                    <textarea rows="6" value={prompt}
                         onChange={(e) => {
                             setPrompt(e.target.value);
                             setError("");
                         }}
-                        placeholder="Example: Write a reminder to parents about submitting the science homework by Friday..."
-                    />
+                        placeholder="Example: Write a reminder to parents about submitting the science homework by Friday..."/>
 
                     <div className="teacher-ai-actions">
 
-                        <button
-                            className="generate-ai-btn"
-                            onClick={handleGenerate}
-                            disabled={loading}
-                        >
+                        <button className="generate-ai-btn" onClick={handleGenerate} disabled={loading}>
                             <i className="fa-solid fa-wand-magic-sparkles"></i> {loading ? "Generating..." : "Generate Message"}
                         </button>
 
-                        <button
-                            className="clear-ai-btn"
-                            onClick={handleClear}
-                        >
-                            Clear
-                        </button>
+                        <button className="clear-ai-btn" onClick={handleClear}> Clear </button>
 
                     </div>
                 </div>
+
+                {success && (
+                    <p className="teacher-ai-success">{success}</p>
+                )}
 
                 {error && (
                     <p className="teacher-ai-feedback">{error}</p>
@@ -203,10 +210,7 @@ function TeacherAIAssistant() {
                         <div className="generated-message-header">
                             <h2>Generated Message</h2>
 
-                            <button onClick={handleCopy}>
-                                <i className="fa-regular fa-copy"></i>
-                                Copy
-                            </button>
+                            <button onClick={handleCopy}> <i className="fa-regular fa-copy"></i> Copy </button>
                         </div>
 
                         <p>{generatedMessage}</p>
@@ -225,11 +229,8 @@ function TeacherAIAssistant() {
                         <p>Review your students' learning progress</p>
                     </div>
 
-                    <button
-                        className="refresh-report-btn"
-                        onClick={fetchReports}
-                        disabled={reportsLoading}
-                    >
+                    <button className="refresh-report-btn"
+                        onClick={fetchReports} disabled={reportsLoading}>
                         <i className="fa-solid fa-rotate"></i> {reportsLoading ? "Loading..." : "Refresh"}
                     </button>
                 </div>
@@ -276,10 +277,7 @@ function TeacherAIAssistant() {
                         <div className="teacher-report-card-header">
 
                             <div>
-                                <h3>
-                                    {report.studentId?.name || "Unknown Student"}
-                                </h3>
-
+                                <h3> {report.studentId?.name || "Unknown Student"} </h3>
                                 <p>
                                     Grade: {report.studentId?.grade || "Not available"}
                                     {" "} | Section: {report.studentId?.section || "Not available"}

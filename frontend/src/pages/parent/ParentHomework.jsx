@@ -1,9 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-    getParentHomework,
-    createParentSubtask
-} from "../../services/parentHomeworkServices";
-
+import { getParentHomework, createParentSubtask} from "../../services/parentHomeworkServices";
 import "./ParentHomework.css";
 
 function ParentHomework() {
@@ -30,16 +26,13 @@ function ParentHomework() {
         try {
             setLoading(true);
             setError("");
-
             const data = await getParentHomework();
-
             if (data.success) {
                 setHomework(data.homework || []);
                 setChildren(data.children || []);
             } else {
                 setError(data.message || "Unable to load homework");
             }
-
         } catch (error) {
             console.error("Parent homework error:", error);
             setError("Unable to load homework. Please try again.");
@@ -83,6 +76,7 @@ function ParentHomework() {
             setSaving(true);
             setError("");
 
+            //PARENT ENTER PANNA DETAILSA OBJECTA CREATE PANROM
             const taskData = {
                 studentId: selectedChild,
                 title: title.trim(),
@@ -98,7 +92,6 @@ function ParentHomework() {
 
             if (data.success) {
                 setSuccess("Subtask assigned successfully!");
-
                 handleCloseForm();
 
                 setTitle("");
@@ -131,10 +124,7 @@ function ParentHomework() {
             <div className="parent__homework__header">
                 <div>
                     <h1>Teacher Assignments</h1>
-                    <p>
-                        View homework assigned by teachers and
-                        divide it into smaller tasks for your children.
-                    </p>
+                    <p> View homework assigned by teachers and divide it into smaller tasks for your children.</p>
                 </div>
 
                 <div className="homework__total">
@@ -144,18 +134,10 @@ function ParentHomework() {
             </div>
 
             {/* SUCCESS MESSAGE */}
-            {success && (
-                <div className="homework__success">
-                    {success}
-                </div>
-            )}
+            {success && ( <div className="homework__success"> {success}</div>)}
 
             {/* ERROR MESSAGE */}
-            {error && (
-                <div className="homework__error">
-                    {error}
-                </div>
-            )}
+            {error && ( <div className="homework__error"> {error}</div>)}
 
             {/* LOADING */}
             {loading && (
@@ -175,76 +157,47 @@ function ParentHomework() {
                     </div>
 
                     <div className="homework__grid">
-
                         {homework.map((task) => (
-                            <div
-                                className="homework__card"
-                                key={task._id}
-                            >
-
+                            <div className="homework__card" key={task._id}>
                                 <div className="homework__card__top">
                                     <div className="homework__icon">
                                         <i className="fa-solid fa-book-open"></i>
                                     </div>
 
-                                    <span className="homework__badge">
-                                        Teacher Task
-                                    </span>
+                                    <span className="homework__badge"> Teacher Task</span>
                                 </div>
 
                                 <h3>{task.title}</h3>
-
-                                <p className="homework__description">
-                                    {task.description ||
-                                        "No description provided."}
-                                </p>
+                                <p className="homework__description"> {task.description || "No description provided."}</p>
 
                                 <div className="homework__details">
-
                                     <div>
                                         <i className="fa-solid fa-book"></i>
-                                        <span>
-                                            {task.subject || "No subject"}
-                                        </span>
+                                        <span>{task.subject || "No subject"}</span>
                                     </div>
 
                                     <div>
                                         <i className="fa-solid fa-school"></i>
-                                        <span>
-                                            {task.classId?.className || "Unknown"}
-                                        </span>
+                                        <span> {task.classId?.className || "Unknown"} </span>
                                     </div>
 
                                     <div>
                                         <i className="fa-solid fa-user"></i>
-                                        <span>
-                                            {task.teacherId?.name || "Unknown"}
-                                        </span>
+                                        <span> {task.teacherId?.name || "Unknown"} </span>
                                     </div>
 
                                     <div>
                                         <i className="fa-solid fa-calendar"></i>
-                                        <span>
-                                            {task.dueDate
-                                                ? new Date(task.dueDate)
-                                                    .toLocaleDateString()
-                                                : "No due date"}
-                                        </span>
+                                        <span>{task.dueDate? new Date(task.dueDate).toLocaleDateString()
+                                                : "No due date"}</span>
                                     </div>
 
                                 </div>
 
-                                <button
-                                    className="homework__divide__btn"
-                                    onClick={() => handleOpenForm(task)}
-                                >
-                                    <i className="fa-solid fa-list-check"></i>
-                                    Divide into Subtasks
-                                </button>
-
+                                <button className="homework__divide__btn" onClick={() => handleOpenForm(task)}>
+                                    <i className="fa-solid fa-list-check"></i> Divide into Subtasks</button>
                             </div>
                         ))}
-
                     </div>
                 </div>
             )}
@@ -252,42 +205,26 @@ function ParentHomework() {
             {/* EMPTY STATE */}
             {!loading && homework.length === 0 && !error && (
                 <div className="homework__empty">
-
                     <div className="homework__empty__icon">
                         <i className="fa-solid fa-book-open"></i>
                     </div>
-
                     <h2>No Assignments Yet</h2>
-
-                    <p>
-                        Teacher assignments will appear here
-                        when they are shared with your children.
-                    </p>
-
+                    <p> Teacher assignments will appear here
+                        when they are shared with your children.</p>
                 </div>
             )}
 
             {/* SUBTASK FORM */}
             {showForm && selectedTask && (
                 <div className="subtask__overlay">
-
                     <div className="subtask__form__container">
-
                         <div className="subtask__form__header">
                             <div>
                                 <h2>Assign Subtask</h2>
-                                <p>
-                                    Divide the teacher's assignment
-                                    into smaller tasks.
-                                </p>
+                                <p> Divide the teacher's assignment into smaller tasks.</p>
                             </div>
 
-                            <button
-                                type="button"
-                                className="subtask__close"
-                                onClick={handleCloseForm}
-                                disabled={saving}
-                            >
+                            <button type="button" className="subtask__close" onClick={handleCloseForm} disabled={saving}>
                                 &times;
                             </button>
                         </div>
@@ -298,99 +235,43 @@ function ParentHomework() {
                         </div>
 
                         <form onSubmit={handleCreateSubtask}>
-
                             <label>Select Child *</label>
-
-                            <select
-                                value={selectedChild}
-                                onChange={(e) =>
-                                    setSelectedChild(e.target.value)
-                                }
-                                required
-                            >
+                            <select value={selectedChild} onChange={(e) => setSelectedChild(e.target.value)} required>
                                 <option value="">Choose your child</option>
-
                                 {children.map((child) => (
-                                    <option
-                                        key={child._id}
-                                        value={child._id}
-                                    >
-                                        {child.name}
-                                    </option>
+                                    <option key={child._id} value={child._id}>{child.name}</option>
                                 ))}
                             </select>
 
                             <label>Subtask Title *</label>
-
-                            <input
-                                type="text"
-                                value={title}
-                                onChange={(e) => setTitle(e.target.value)}
-                                placeholder="Enter subtask title"
-                                required
-                            />
+                            <input type="text" value={title} onChange={(e) => setTitle(e.target.value)}
+                                placeholder="Enter subtask title" required/>
 
                             <label>Description</label>
-
-                            <textarea
-                                value={description}
-                                onChange={(e) =>
-                                    setDescription(e.target.value)
-                                }
-                                placeholder="Enter task description"
-                            />
+                            <textarea value={description} onChange={(e) => setDescription(e.target.value)}
+                                placeholder="Enter task description"/>
 
                             <label>Subject *</label>
 
-                            <input
-                                type="text"
-                                value={subject}
-                                onChange={(e) =>
-                                    setSubject(e.target.value)
-                                }
-                                placeholder="Enter subject"
-                                required
-                            />
+                            <input type="text" value={subject} onChange={(e) => setSubject(e.target.value)}
+                                placeholder="Enter subject" required/>
 
                             <label>Due Date</label>
-
-                            <input
-                                type="date"
-                                value={dueDate}
-                                onChange={(e) =>
-                                    setDueDate(e.target.value)
-                                }
-                            />
+                            <input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)}/>
 
                             <div className="subtask__form__buttons">
 
-                                <button
-                                    type="button"
-                                    className="subtask__cancel"
-                                    onClick={handleCloseForm}
-                                    disabled={saving}
-                                >
-                                    Cancel
-                                </button>
+                                <button type="button" className="subtask__cancel" onClick={handleCloseForm} disabled={saving}>
+                                    Cancel </button>
 
-                                <button
-                                    type="submit"
-                                    className="subtask__submit"
-                                    disabled={saving}
-                                >
-                                    {saving
-                                        ? "Assigning..."
-                                        : "Assign Subtask"}
+                                <button type="submit" className="subtask__submit" disabled={saving}>
+                                    {saving ? "Assigning..." : "Assign Subtask"}
                                 </button>
-
                             </div>
-
                         </form>
-
                     </div>
                 </div>
             )}
-
         </div>
     );
 }

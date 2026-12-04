@@ -7,15 +7,8 @@ import { registerUser } from "../../services/authServices";
 function Signin() {
     const navigate = useNavigate();
 
-    const [formData, setFormData] = useState({
-        name: "",
-        email: "",
-        password: "",
-        confirmPassword: "",
-        role: "student",
-        grade: ""
-    });
-
+    const [formData, setFormData] = useState({ name: "", email: "", password: "",
+        confirmPassword: "", role: "student", grade: ""});
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
@@ -71,10 +64,7 @@ function Signin() {
             setLoading(true);
 
             //CREATE FIREBASE ACCOUNT
-            const result = await registerUser(
-                email.trim(),
-                password
-            );
+            const result = await registerUser( email.trim(), password);
 
             if(!result.success){
                 setError(result.message)
@@ -129,14 +119,10 @@ function Signin() {
         <div className="signin">
 
             <div className="signin__left">
-
-                <p className="capLogo">
-                    <i className="fa-solid fa-graduation-cap"></i>
-                </p>
+                <p className="capLogo"> <i className="fa-solid fa-graduation-cap"></i> </p>
                 <h1>Smart School Connect</h1>
                 <p>Learn • Connect • Grow</p>
                 <img src={schoolImg} alt="school" />
-
             </div>
 
             <div className="signin__right">
@@ -145,94 +131,47 @@ function Signin() {
                     <p>Welcome to Smart School Connect</p>
 
                     <form onSubmit={handleSubmit}>
-                        <input
-                            type="text"
-                            name="name"
-                            placeholder="Full name"
-                            value={formData.name}
-                            onChange={handleChange}
-                            required
-                        />
+                        <input type="text" name="name" placeholder="Full name" value={formData.name}
+                            onChange={handleChange} required/>
 
-                        <input
-                            type="email"
-                            name="email"
-                            placeholder="Email Address"
-                            value={formData.email}
-                            onChange={handleChange}
-                            required
-                        />
+                        <input type="email" name="email" placeholder="Email Address" value={formData.email}
+                            onChange={handleChange} required/>
 
-                        <input
-                            type="password"
-                            name="password"
-                            placeholder="Password"
-                            value={formData.password}
-                            onChange={handleChange}
-                            required
-                        />
+                        <input type="password" name="password" placeholder="Password" value={formData.password}
+                            onChange={handleChange} required/>
 
-                        <input
-                            type="password"
-                            name="confirmPassword"
-                            placeholder="Confirm Password"
-                            value={formData.confirmPassword}
-                            onChange={handleChange}
-                            required
-                        />
+                        <input type="password" name="confirmPassword" placeholder="Confirm Password" value={formData.confirmPassword}
+                            onChange={handleChange} required/>
 
                         <label>Select Role:</label>
 
                         <div className="btn__sec">
-
                             {["student", "teacher", "parent"].map((role) => (
-                                <button
-                                    key={role}
-                                    type="button"
-                                    className={
-                                        formData.role === role ? "active" : ""
-                                    }
-                                    onClick={() => handleRoleChange(role)}
-                                >
+                                <button key={role} type="button"
+                                    className={ formData.role === role ? "active" : ""}
+                                    onClick={() => handleRoleChange(role)}>
                                     {role.charAt(0).toUpperCase() + role.slice(1)}
                                 </button>
                             ))}
-
                         </div>
 
                         {formData.role === "student" && (
-                            <input
-                                type="text"
-                                name="grade"
-                                placeholder="Grade / Class"
-                                value={formData.grade}
-                                onChange={handleChange}
-                            />
+                            <input type="text" name="grade" placeholder="Grade / Class"
+                                value={formData.grade} onChange={handleChange}/>
                         )}
 
-                        {error && (
-                            <p className="auth__error">{error}</p>
-                        )}
+                        {error && ( <p className="auth__error">{error}</p>)}
 
-                        {success && (
-                            <p className="auth__success">{success}</p>
-                        )}
+                        {success && ( <p className="auth__success">{success}</p>)}
 
-                        <button
-                            type="submit"
-                            className="btn"
-                            disabled={loading}
-                        >
+                        <button type="submit" className="btn" disabled={loading}>
                             {loading ? "Creating Account..." : "Sign In"}
                         </button>
 
                     </form>
 
-                    <p className="link">
-                        Already have an account?{" "}
-                        <span onClick={() => navigate("/")}>
-                            Login
-                        </span>
+                    <p className="link"> Already have an account?{" "}
+                        <span onClick={() => navigate("/")}> Login </span>
                     </p>
                 </div>
             </div>

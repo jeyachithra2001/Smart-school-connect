@@ -4,7 +4,7 @@ const Groq = require("groq-sdk");
 const groq = process.env.GROQ__API__KEY
     ? new Groq({ apiKey: process.env.GROQ__API__KEY })
     : null;
-
+                                                        
 // GEMINI CLIENT
 let geminiClient = null;
 
@@ -92,14 +92,8 @@ async function askGemini(question, systemPrompt) {
 }
 
 // MAIN FUNCTION: GROQ FIRST, GEMINI FALLBACK
-async function generateAIResponse(
-    question,
-    systemPrompt = SYSTEM_PROMPT
-) {
-    if (
-        !question ||
-        typeof question !== "string" ||
-        !question.trim()
+async function generateAIResponse( question, systemPrompt = SYSTEM_PROMPT) {
+    if ( !question || typeof question !== "string" || !question.trim()
     ) {
         throw new Error("Please enter a valid question");
     }
@@ -114,13 +108,9 @@ async function generateAIResponse(
     if (groq) {
         try {
             const answer = await askGroq(cleanQuestion, systemPrompt);
-
             return {
-                success: true,
-                answer,
-                provider: "groq"
+                success: true, answer, provider: "groq"
             };
-
         } catch (groqError) {
             console.error("Groq failed:", groqError.message);
             console.log("Trying Gemini fallback");
@@ -130,16 +120,9 @@ async function generateAIResponse(
     // GEMINI FALLBACK
     try {
         const answer = await askGemini(cleanQuestion, systemPrompt);
-
-        return {
-            success: true,
-            answer,
-            provider: "gemini"
-        };
-
+        return { success: true, answer, provider: "gemini"};
     } catch (geminiError) {
         console.error("Gemini failed:", geminiError.message);
-
         throw new Error(
             "Both AI Providers are currently unavailable"
         );

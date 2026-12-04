@@ -74,6 +74,7 @@ function StudentHomework() {
                             <span><i className="fa-solid fa-book-open-reader"></i></span>
                             <p>{task.title}</p>
                         </div>
+                        
                         <div>
                             <p className={task.status === "completed" ? "homework__status__pos" : "homework__status__neg"}>{task.status}</p>
 

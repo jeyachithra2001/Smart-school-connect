@@ -1,4 +1,4 @@
-const User = require("../models/User");
+const User = require("../models/User"); 
 const ProgressReport = require("../models/ProgressReport");
 
 // GET TEACHER PROGRESS REPORTS

@@ -1,7 +1,7 @@
 import "./sidebar.css"
 import { NavLink } from "react-router-dom"
 
-function StudentSidebar(){
+function StudentSidebar(){ 
     return(
         <div className="sidebar">
             <div className="sidebar__top">

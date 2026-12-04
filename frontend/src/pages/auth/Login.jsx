@@ -7,11 +7,7 @@ import "./Login.css";
 function Login() {
     const navigate = useNavigate();
 
-    const [formData, setFormData] = useState({
-        email: "",
-        password: "",
-        role: "student"
-    });
+    const [formData, setFormData] = useState({ email: "", password: "", role: "student" });
 
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
@@ -52,13 +48,10 @@ function Login() {
             setLoading(true);
 
             // FIREBASE LOGIN + MONGODB VERIFICATION
-            const user = await loginUser(
-                email.trim(),
-                password
-            );
+            const user = await loginUser(email.trim(), password);
 
             //CHECK SELECTED ROLE
-            if(user.role !== role){
+            if (user.role !== role) {
                 setError(`This account is registered as ${user.role}.Please select the correct role`)
                 return
             }
@@ -102,14 +95,10 @@ function Login() {
 
             {/* LEFT SECTION */}
             <div className="login__left">
-
-                <p className="capLogo">
-                    <i className="fa-solid fa-graduation-cap"></i>
-                </p>
+                <p className="capLogo"><i className="fa-solid fa-graduation-cap"></i></p>
                 <h1>Smart School Connect</h1>
                 <p>Learn • Connect • Grow</p>
                 <img src={schoolImg} alt="school" />
-
             </div>
 
             {/* RIGHT SECTION */}
@@ -121,78 +110,43 @@ function Login() {
 
                     <form onSubmit={handleSubmit}>
 
-                        <input
-                            type="email"
-                            name="email"
-                            placeholder="✉︎ Email Address"
-                            value={formData.email}
-                            onChange={handleChange}
-                            required
-                        />
+                        <input type="email" name="email" placeholder="✉︎ Email Address"
+                            value={formData.email} onChange={handleChange} required />
 
-                        <input
-                            type="password"
-                            name="password"
-                            placeholder="ꗃ Password"
-                            value={formData.password}
-                            onChange={handleChange}
-                            required
-                        />
+                        <input type="password" name="password" placeholder="ꗃ Password" value={formData.password}
+                            onChange={handleChange} required />
 
-                        <label htmlFor="role">
-                            Select Role:
-                        </label>
+                        <label htmlFor="role"> Select Role: </label>
 
                         <div className="btn__sec">
-
                             {["student", "teacher", "parent"].map((role) => (
                                 <button
-                                    key={role}
-                                    type="button"
-                                    className={
-                                        formData.role === role ? "active" : ""
-                                    }
-                                    onClick={() => handleRoleChange(role)}
-                                >
+                                    key={role} type="button"
+                                    className={formData.role === role ? "active" : ""}
+                                    onClick={() => handleRoleChange(role)}>
                                     {role.charAt(0).toUpperCase() + role.slice(1)}
                                 </button>
                             ))}
-
                         </div>
 
-                        {error && (
-                            <p className="auth__error">
-                                {error}
-                            </p>
-                        )}
+                        {error && ( <p className="auth__error"> {error} </p>)}
 
-                        <button
-                            type="submit"
-                            className="btn"
-                            disabled={loading}
-                        >
+                        <button type="submit" className="btn" disabled={loading}>
                             {loading ? "Logging in..." : "Login"}
                         </button>
 
                     </form>
 
                     <p className="forgetpwd">
-                        <a onClick={() => navigate("/forgetpwd")}>
-                            Forget Password
-                        </a>
+                        <a onClick={() => navigate("/forgetpwd")}> Forget Password</a>
                     </p>
 
-                    <p className="link">
-                        New User?{" "}
-                        <span onClick={() => navigate("/signin")}>
-                            Register here.
-                        </span>
+                    <p className="link"> New User?{" "}
+                        <span onClick={() => navigate("/signin")}> Register here. </span>
                     </p>
 
                 </div>
-
             </div>
-
         </div>
     );
 }

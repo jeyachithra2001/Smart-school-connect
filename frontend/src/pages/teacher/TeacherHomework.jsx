@@ -32,10 +32,7 @@ function TeacherHomework() {
             setError("");
 
             const [classResponse, homeworkResponse] =
-                await Promise.all([
-                    getTeacherClasses(),
-                    getTeacherHomework()
-                ]);
+                await Promise.all([ getTeacherClasses(), getTeacherHomework()]);
 
             setClasses(classResponse.classes || []);
             setHomeworks(homeworkResponse.homework || []);
@@ -63,7 +60,6 @@ function TeacherHomework() {
             subject: "Mathematics",
             dueDate: ""
         });
-
         setEditingId(null);
         setShowForm(false);
     };
@@ -71,7 +67,6 @@ function TeacherHomework() {
     // HANDLE INPUT CHANGES
     const handleChange = (e) => {
         const { name, value } = e.target;
-
         setFormData((prev) => ({
             ...prev,
             [name]: value
@@ -167,20 +162,13 @@ function TeacherHomework() {
 
     return (
         <div className="teacher__homework">
-
             <div className="teacher__homework__header">
                 <div>
                     <h1 className="page-title">Manage Homework</h1>
                     <p>Create and manage student assignments</p>
                 </div>
 
-                <button
-                    className="create__homework__btn"
-                    onClick={() => {
-                        resetForm();
-                        setShowForm(true);
-                    }}
-                >
+                <button className="create__homework__btn" onClick={() => { resetForm(); setShowForm(true);}}>
                     +  Create Homework
                 </button>
             </div>
@@ -191,21 +179,16 @@ function TeacherHomework() {
 
             {/* HOMEWORK FORM */}
             {showForm && (
-                <form
-                    className="homework__form"
-                    onSubmit={handleSubmit}
-                >
-                    <h2>
-                        {editingId ? "Edit Homework" : "Create Homework"}
-                    </h2>
+                <form className="homework__form" onSubmit={handleSubmit}>
+                    <h2> {editingId ? "Edit Homework" : "Create Homework"}</h2>
 
                     <label>Homework Title</label>
                     <input type="text" name="title" value={formData.title} onChange={handleChange}
-                        placeholder="Enter homework title" required/>
+                        placeholder="Enter homework title" required />
 
                     <label>Description</label>
                     <textarea name="description" value={formData.description} onChange={handleChange}
-                        placeholder="Enter homework description"/>
+                        placeholder="Enter homework description" />
 
                     <label>Class</label>
                     <select name="classId" value={formData.classId} onChange={handleChange} required>
@@ -227,7 +210,7 @@ function TeacherHomework() {
                     </select>
 
                     <label>Due Date</label>
-                    <input type="date" name="dueDate" value={formData.dueDate} onChange={handleChange} required/>
+                    <input type="date" name="dueDate" value={formData.dueDate} onChange={handleChange} required />
 
                     <div className="homework__form__actions">
                         <button type="submit" disabled={saving}>
@@ -242,10 +225,7 @@ function TeacherHomework() {
             {/* FILTERS */}
             <div className="homework__filters">
 
-                <select
-                    value={classFilter}
-                    onChange={(e) => setClassFilter(e.target.value)}
-                >
+                <select value={classFilter} onChange={(e) => setClassFilter(e.target.value)}>
                     <option value="All">All Classes</option>
 
                     {classes.map((item) => (

@@ -7,7 +7,7 @@ export const getParentMessages = async () => {
 };
 
 // Mark a teacher's message as read
-export const markParentMessageAsRead = async (messageId) => {
+export const markParentMessageAsRead = async (messageId) => { 
     const response = await api.patch(
         `/messages/parent/${messageId}/read`
     );

@@ -20,7 +20,7 @@ export const registerUser = async (email, password) => {
     }
 }
 
-//LOGIN USER
+//LOGIN USER 
 export const loginUser = async (email, password) => {
     try {
         //FIREBASE LOGIN

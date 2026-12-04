@@ -1,6 +1,6 @@
 import { Outlet } from "react-router-dom";
 import ParentSidebar from "../components/ParentSidebar";
-import Navbar from "../components/Navbar";
+import Navbar from "../components/Navbar"; 
 
 function ParentLayout(){
     return(

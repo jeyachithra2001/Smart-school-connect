@@ -26,7 +26,7 @@ const homeworkSchema = new mongoose.Schema({
         required: function(){
             return this.type === "parentSubtask"
         },
-        default: null
+        default: null 
     },
     parentTaskId: {
         type: mongoose.Schema.Types.ObjectId,

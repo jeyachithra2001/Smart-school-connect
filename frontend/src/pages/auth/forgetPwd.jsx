@@ -72,52 +72,26 @@ function ForgetPwd() {
 
                 <form onSubmit={handleSubmit}>
 
-                    <label htmlFor="email">
-                        Email Address
-                    </label>
+                    <label htmlFor="email"> Email Address </label>
 
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="Email Address"
-                        value={email}
-                        onChange={handleChange}
-                        required
-                    />
+                    <input type="email" id="email" name="email" placeholder="Email Address"
+                        value={email} onChange={handleChange} required/>
 
-                    {error && (
-                        <p className="auth__error">
-                            {error}
-                        </p>
-                    )}
+                    {error && ( <p className="auth__error"> {error}</p> )}
 
-                    {success && (
-                        <p className="auth__success">
-                            {success}
-                        </p>
-                    )}
+                    {success && ( <p className="auth__success"> {success} </p> )}
 
-                    <button
-                        type="submit"
-                        disabled={loading}
-                    >
-                        {loading
-                            ? "Sending..."
-                            : "Reset my Password"}
+                    <button type="submit" disabled={loading}>
+                        {loading ? "Sending..." : "Reset my Password"}
                     </button>
 
                 </form>
 
-                <p className="backToSignin">
-                    Back to{" "}
-                    <span onClick={() => navigate("/")}>
-                        Login
-                    </span>
+                <p className="backToSignin"> Back to{" "}
+                    <span onClick={() => navigate("/")}> Login </span>
                 </p>
 
             </div>
-
         </div>
     );
 }

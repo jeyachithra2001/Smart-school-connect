@@ -59,9 +59,7 @@ const getParentDashboard = async (req, res) => {
         const childDetails = children.map(child => {
             const childClass = classes.find(item =>
                 item.students.some(
-                    studentId =>
-                        studentId.toString() === child._id.toString()
-                )
+                    studentId => studentId.toString() === child._id.toString())
             );
 
             return {

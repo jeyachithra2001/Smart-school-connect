@@ -1,4 +1,4 @@
-const User = require("../models/User");
+const User = require("../models/User"); 
 
 // REGISTER STUDENT, PARENT AND TEACHER
 const registeredUser = async (req, res) => {

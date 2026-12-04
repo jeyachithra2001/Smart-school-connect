@@ -1,4 +1,4 @@
-const express = require("express")
+const express = require("express") 
 const cors = require("cors")
 const dotenv = require("dotenv")
 const connectDB = require("./config/db")
@@ -12,6 +12,8 @@ const parentRoutes = require("./routes/parentRoutes")
 const parentAIRoutes = require("./routes/parentAIRoutes")
 const teacherProgressReportRoutes = require("./routes/teacherProgressReportRouter")
 const notificationRoutes = require("./routes/notificationRoutes")
+const teacherAIRoutes = require("./routes/teacherAIRoutes")
+const teacherDashboardRoutes = require("./routes/teacherDashboardRoutes")
 
 /* LOAD ENVIRONMENT VARIABLES */
 dotenv.config()
@@ -40,6 +42,8 @@ app.use("/api/parent", parentRoutes)
 app.use("/api/parent/ai", parentAIRoutes)
 app.use("/api/teacher/progress-reports", teacherProgressReportRoutes)
 app.use("/api/notifications", notificationRoutes)
+app.use("/api/teacher/dashboard", teacherDashboardRoutes)
+app.use("/api/teacher/ai", teacherAIRoutes)
 
 app.get("/",(req,res)=>{
     res.status(200).json({success: true, message:"Smart school connect backend is running"})

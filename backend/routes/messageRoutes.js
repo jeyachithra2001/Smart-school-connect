@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 const {
     getStudentMessages,
-    markMessageAsRead,
+    markMessageAsRead, 
     sendClassMessage, getParentMessages, sendParentReply, markParentMessageAsRead, getTeacherMessages, markTeacherMessageAsRead
 } = require("../controllers/messageController");
 const verifyToken = require("../middleware/authMiddleware")

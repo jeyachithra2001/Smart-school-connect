@@ -31,6 +31,7 @@ function TeacherMessages() {
                 const data = await getTeacherClasses();
                 setClasses(data.classes || []);
 
+                //SELECT FIRST CLASS AUTOMATICALLY
                 if (data.classes?.length > 0) {
                     setClassId(data.classes[0]._id);
                 }
@@ -68,11 +69,9 @@ function TeacherMessages() {
     // OPEN MESSAGE AND MARK AS READ
     const handleOpenMessage = async (item) => {
         setSelectedMessage(item);
-
         if (!item.isRead) {
             try {
                 await markTeacherMessageAsRead(item._id);
-
                 setMessages(previous =>
                     previous.map(message =>
                         message._id === item._id
@@ -164,15 +163,13 @@ function TeacherMessages() {
 
                     <label>Select Class</label>
 
-                    <select
-                        value={classId}
-                        onChange={e => {
-                            setClassId(e.target.value);
-                            setPreviewMessage("");
-                            setSuccessMessage("");
-                        }}
-                        disabled={loading || classes.length === 0}
-                    >
+                    <select value={classId} onChange={e => {
+                        setClassId(e.target.value);
+                        setPreviewMessage("");
+                        setSuccessMessage("");
+                    }}
+                        disabled={loading || classes.length === 0}>
+
                         {loading ? (
                             <option value="">Loading classes...</option>
                         ) : classes.length === 0 ? (
@@ -188,57 +185,39 @@ function TeacherMessages() {
 
                     <label>Message Title</label>
 
-                    <input
-                        type="text"
-                        value={title}
+                    <input type="text" value={title}
                         onChange={e => {
                             setTitle(e.target.value);
                             setPreviewMessage("");
                             setSuccessMessage("");
                         }}
-                        placeholder="Enter message title"
-                    />
+                        placeholder="Enter message title"/>
 
                     <label>Write your Message</label>
-
-                    <textarea
-                        rows="7"
-                        value={message}
+                    <textarea rows="7" value={message}
                         onChange={e => {
                             setMessage(e.target.value);
                             setPreviewMessage("");
                             setSuccessMessage("");
                         }}
-                        placeholder="Write your announcement or reminder here..."
-                    />
+                        placeholder="Write your announcement or reminder here..."/>
 
-                    <button
-                        className="improve__message__btn"
-                        onClick={handleImprove}
-                    >
-                        <i className="fa-solid fa-wand-magic-sparkles"></i>
-                        Improve with AI
+                    <button className="improve__message__btn" onClick={handleImprove}>
+                        <i className="fa-solid fa-wand-magic-sparkles"></i> Improve with AI
                     </button>
                 </div>
 
                 {previewMessage && (
                     <div className="message__preview">
                         <h2>Message Preview</h2>
-
                         <p className="preview__class">
-                            To: Parents of {
-                                classes.find(item => item._id === classId)?.className
-                            }
+                            To: Parents of { classes.find(item => item._id === classId)?.className}
                         </p>
 
                         <h3>{title}</h3>
                         <p>{previewMessage}</p>
 
-                        <button
-                            className="send__message__btn"
-                            onClick={handleSend}
-                            disabled={sending}
-                        >
+                        <button className="send__message__btn" onClick={handleSend} disabled={sending}>
                             <i className="fa-solid fa-paper-plane"></i>
                             {sending ? "Sending..." : "Send Message"}
                         </button>
@@ -246,28 +225,21 @@ function TeacherMessages() {
                 )}
 
                 {successMessage && (
-                    <p className="message__feedback">
-                        {successMessage}
-                    </p>
+                    <p className="message__feedback"> {successMessage}</p>
                 )}
             </div>
 
             {/* PARENT REPLIES INBOX */}
             <div className="teacher__inbox">
-
                 <div className="teacher__inbox__header">
                     <div>
                         <h2>Parent Replies</h2>
                         <p>Messages received from parents</p>
                     </div>
 
-                    <span>
-                        {unreadCount} Unread
-                    </span>
+                    <span> {unreadCount} Unread</span>
 
-                    <button onClick={fetchTeacherMessages}>
-                        Refresh
-                    </button>
+                    <button onClick={fetchTeacherMessages}> Refresh</button>
                 </div>
 
                 {inboxLoading ? (
@@ -278,37 +250,27 @@ function TeacherMessages() {
                     </p>
                 ) : (
                     <div className="teacher__inbox__layout">
-
                         <div className="teacher__inbox__list">
                             {messages.map(item => (
-                                <div
-                                    key={item._id}
-                                    className={`teacher__inbox__card ${
-                                        selectedMessage?._id === item._id
-                                            ? "active"
-                                            : ""
-                                    }`}
-                                    onClick={() => handleOpenMessage(item)}
-                                >
+                                <div key={item._id}
+                                    className={`teacher__inbox__card ${selectedMessage?._id === item._id
+                                            ? "active" : ""}`}
+                                    onClick={() => handleOpenMessage(item)}>
                                     <div className="teacher__inbox__card__top">
                                         <strong>
                                             {item.senderId?.name || "Parent"}
                                         </strong>
 
-                                        {!item.isRead && (
-                                            <span>New</span>
-                                        )}
+                                        {!item.isRead && ( <span>New</span>)}
                                     </div>
 
                                     <h4>{item.title}</h4>
-
                                     <p>{item.content}</p>
 
                                     <small>
                                         {item.classId?.className || "Class"} ·{" "}
                                         {item.createdAt
-                                            ? new Date(item.createdAt).toLocaleDateString()
-                                            : ""}
+                                            ? new Date(item.createdAt).toLocaleDateString() : ""}
                                     </small>
                                 </div>
                             ))}
@@ -320,23 +282,13 @@ function TeacherMessages() {
                             ) : (
                                 <>
                                     <h3>{selectedMessage.title}</h3>
-
-                                    <p>
-                                        From:{" "}
-                                        {selectedMessage.senderId?.name || "Parent"}
-                                    </p>
-
-                                    <p>
-                                        Class:{" "}
-                                        {selectedMessage.classId?.className || "Not available"}
-                                    </p>
-
+                                    <p> From:{" "} {selectedMessage.senderId?.name || "Parent"}</p>
+                                    <p> Class:{" "} {selectedMessage.classId?.className || "Not available"}</p>
                                     <div className="teacher__inbox__content">
                                         {selectedMessage.content}
                                     </div>
 
-                                    <small>
-                                        Received:{" "}
+                                    <small> Received:{" "}
                                         {new Date(
                                             selectedMessage.createdAt
                                         ).toLocaleString()}

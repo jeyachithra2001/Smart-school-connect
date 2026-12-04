@@ -42,21 +42,14 @@ const getParentHomework = async (req, res) => {
             .sort({ createdAt: -1 });
 
         return res.status(200).json({
-            success: true,
-            children,
-            homework
+            success: true, children, homework
         });
 
     } catch (error) {
         console.error("Parent homework error:", error);
-
-        return res.status(500).json({
-            success: false,
-            message: "Failed to load homework"
-        });
+        return res.status(500).json({ success: false, message: "Failed to load homework"});
     }
 };
-
 
 // Create a child subtask from teacher's original homework
 const createParentSubtask = async (req, res) => {
@@ -93,8 +86,7 @@ const createParentSubtask = async (req, res) => {
         });
 
         if (!child || !parent.linkedStudents.some(
-            id => id.toString() === child._id.toString()
-        )) {
+            id => id.toString() === child._id.toString() )) {
             return res.status(403).json({
                 success: false,
                 message: "You cannot assign homework to this student"

@@ -37,11 +37,7 @@ const generateProgressSummary = async (req, res) => {
 
         const { studentId, progress } = req.body;
 
-        if (
-            !studentId ||
-            typeof progress !== "string" ||
-            !progress.trim()
-        ) {
+        if ( !studentId || typeof progress !== "string" || !progress.trim()) {
             return res.status(400).json({
                 success: false,
                 message: "Please select a child and enter progress details"

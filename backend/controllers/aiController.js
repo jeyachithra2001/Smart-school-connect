@@ -4,13 +4,8 @@ const User = require("../models/User");
 const generateAnswer = async (req, res) => {
     try {
         const { question } = req.body;
-
         // VALIDATE QUESTION
-        if (
-            !question ||
-            typeof question !== "string" ||
-            !question.trim()
-        ) {
+        if ( !question || typeof question !== "string" || !question.trim()) {
             return res.status(400).json({
                 success: false,
                 message: "Please enter your question"
