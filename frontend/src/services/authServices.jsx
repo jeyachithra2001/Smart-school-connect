@@ -75,10 +75,7 @@ export const loginUser = async (email, password) => {
         message = "Firebase API key is incorrect.";
     }
 
-    return {
-        success: false,
-        message
-    };
+    throw error
 }
 };
 

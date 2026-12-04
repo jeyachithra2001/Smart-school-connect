@@ -35,18 +35,6 @@ const registeredUser = async (req, res) => {
             });
         }
 
-        // CHECK EXISTING EMAIL
-        const existingEmail = await User.findOne({
-            email: email.toLowerCase()
-        });
-
-        if (existingEmail) {
-            return res.status(409).json({
-                success: false,
-                message: "Email is already registered"
-            });
-        }
-
         // CREATE USER PROFILE
         const user = await User.create({
             firebaseUid,
