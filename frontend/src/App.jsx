@@ -17,6 +17,7 @@ import ParentDashboard from "./pages/parent/ParentDashboard"
 import ParentHomework from "./pages/parent/ParentHomework"
 import ParentAIAssistant from "./pages/parent/ParentAIAssistant"
 import ParentMessages from "./pages/parent/ParentMessages"
+import TeacherClasses from "./pages/teacher/TeacherClasses"
 
 function App() {
 
@@ -36,6 +37,7 @@ function App() {
 
           <Route path="/teacher" element={<TeacherLayout />}>
             <Route index element={<TeacherDashboard />} />
+            <Route path="classes" element={<TeacherClasses/>}/>
             <Route path="homework" element={<TeacherHomework />} />
             <Route path="message" element={<TeacherMessages />} />
             <Route path="aiassistant" element={<TeacherAIAssistant />} />

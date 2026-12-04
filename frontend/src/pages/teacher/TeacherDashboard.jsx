@@ -167,8 +167,8 @@ function TeacherDashboard() {
 
             {/* RECENT ACTIVITIES */}
 
-            <section className="teacher__section">
-                <div className="teacher__section__header">
+            <section className="teacher__activities">
+                <div className="teacher__activities__header">
                     <h2>Recent Activities</h2>
                     <button onClick={() => navigate("/teacher/homework")}>
                         View all
@@ -177,9 +177,9 @@ function TeacherDashboard() {
 
 
                 {dashboardLoading ? (
-                    <p>Loading activities...</p>
+                    <p className="load__active">Loading activities...</p>
                 ) : activities.length === 0 ? (
-                    <p>No recent activities found</p>
+                    <p className="empty__Active">No recent activities found</p>
                 ) : (
 
                     <div className="teacher__activities">
@@ -203,8 +203,8 @@ function TeacherDashboard() {
 
 
             {/* RECENT PARENT REPORTS */}
-            <section className="teacher__section">
-                <div className="teacher__section__header">
+            <section className="teacher__activities">
+                <div className="teacher__activities__header">
                     <h2>Recent Parent Reports</h2>
                     <button onClick={() => navigate("/teacher/aiassistant")}>
                         View all
@@ -218,9 +218,9 @@ function TeacherDashboard() {
 
 
                 {reportLoading ? (
-                    <p>Loading reports...</p>
+                    <p className="load__active">Loading reports...</p>
                 ) : recentReports.length === 0 ? (
-                    <p>No parent reports found</p>
+                    <p className="empty__active">No parent reports found</p>
                 ) : (
 
                     <div className="teacher__reports">

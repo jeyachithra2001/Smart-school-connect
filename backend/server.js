@@ -34,7 +34,7 @@ app.use(cors({
 app.use(express.json())
 
 app.use("/api/auth", authRoutes),
-    app.use("/api/student", studentRoutes)
+app.use("/api/student", studentRoutes)
 app.use("/api/student/homework", homeworkRoutes)
 app.use("/api/student/messages", messageRoutes)
 app.use("/api/student/ai", aiRoutes)

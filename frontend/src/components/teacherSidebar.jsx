@@ -10,6 +10,7 @@ function StudentSidebar(){
             </div>
             <div className="sidebar__menus">
                 <NavLink to="/teacher" end className="menu__item"><span><i className="fa-brands fa-dashcube"></i></span> Dashboard</NavLink>
+                <NavLink to="/teacher/classes" end className="menu__item"><span><i className="fa-solid fa-school"></i></span> My Classes</NavLink>
                 <NavLink to="/teacher/homework" className="menu__item"><span><i className="fa-solid fa-note-sticky"></i></span> Manage Homework</NavLink>
                 <NavLink to="/teacher/message" className="menu__item"><span><i className="fa-solid fa-message"></i></span>Send Messages</NavLink>
                 <NavLink to="/teacher/aiassistant" className="menu__item"><span><i className="fa-solid fa-robot"></i></span> AI Assistant</NavLink>
