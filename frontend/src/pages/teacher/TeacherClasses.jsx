@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createTeacherClass, getTeacherClasses } from "../../services/classServices";
-import "./TeacherClasses.css";
+import "./TeacherClasses.css"
 
 function TeacherClasses() {
     const [classes, setClasses] = useState([]);
