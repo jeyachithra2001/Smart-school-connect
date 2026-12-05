@@ -29,58 +29,63 @@ function TeacherDashboard() {
     const [reportLoading, setReportLoading] = useState(true);
     const [reportError, setReportError] = useState("");
 
-    // FETCH TEACHER DASHBOARD DATA
-    useEffect(() => {
-        const fetchDashboard = async () => {
-            try {
-                const data = await getTeacherDashboard();
-                if (data.success) {
-                    setTeacherName(data.teacherName);
-                    setStatistics(data.statistics);
-                    setActivities(data.activities || []);
-                }
+   // FETCH TEACHER DASHBOARD DATA
+useEffect(() => {
+    const fetchDashboard = async () => {
+        try {
+            setDashboardLoading(true);
+            setDashboardError("");
 
-            } catch (error) {
-                setDashboardError(
-                    error.response?.data?.message ||
-                    "Unable to load dashboard"
-                );
+            const data = await getTeacherDashboard();
 
-            } finally {
-                setDashboardLoading(false);
+            if (data.success) {
+                setTeacherName(data.teacherName);
+                setStatistics(data.statistics);
+                setActivities(data.activities || []);
             }
-        };
 
-        fetchDashboard();
+        } catch (error) {
+            setDashboardError(
+                error.response?.data?.message ||
+                "Unable to load dashboard"
+            );
 
-    }, []);
+        } finally {
+            setDashboardLoading(false);
+        }
+    };
+
+    fetchDashboard();
+
+}, [location.key]);
 
     // FETCH TEACHER PROGRESS REPORTS
-    useEffect(() => {
+useEffect(() => {
+    const fetchReports = async () => {
+        try {
+            setReportLoading(true);
+            setReportError("");
 
-        const fetchReports = async () => {
+            const data = await getTeacherProgressReports();
 
-            try {
-                const data = await getTeacherProgressReports();
-
-                if (data.success) {
-                    setReports(data.reports || []);
-                }
-
-            } catch (error) {
-                setReportError(
-                    error.response?.data?.message ||
-                    "Unable to load reports"
-                );
-
-            } finally {
-                setReportLoading(false);
+            if (data.success) {
+                setReports(data.reports || []);
             }
-        };
 
-        fetchReports();
+        } catch (error) {
+            setReportError(
+                error.response?.data?.message ||
+                "Unable to load reports"
+            );
 
-    }, []);
+        } finally {
+            setReportLoading(false);
+        }
+    };
+
+    fetchReports();
+
+}, [location.key]);
 
     // CALCULATE PENDING REPORTS
     const pendingReports = reports.filter(
