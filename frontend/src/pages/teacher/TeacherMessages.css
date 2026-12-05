@@ -1,0 +1,227 @@
+.teacher__message{
+    padding: 20px 40px; 
+}
+.teacher__message__header {
+    margin-bottom: 25px;
+}
+.teacher__message__header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+.teacher__message__header p {
+    color: gray;
+    margin-top: 15px;
+}
+.teacher__message__container {
+    max-width: 800px;
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.message__form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.message__form label {
+    font-weight: 600;
+    margin-top: 10px;
+}
+.message__form select,
+.message__form textarea,
+.message__form input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+.message__form select:focus,
+.message__form textarea:focus {
+    border-color: var(--color1);
+}
+.improve__message__btn,
+.send__message__btn {
+    width: fit-content;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--color1);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.message__preview {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #f7f2ff;
+    border-radius: 10px;
+}
+.message__preview h2 {
+    margin-bottom: 15px;
+}
+.message__preview p {
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+.message__preview .preview__class {
+    color: var(--color1);
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+.send__message__btn {
+    margin-top: 20px;
+}
+.message__feedback {
+    margin-top: 20px;
+    color: var(--color1);
+    font-weight: 600;
+}
+.teacher__inbox {
+    margin-top: 35px;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.teacher__inbox__header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.teacher__inbox__header h2 {
+    margin: 0 0 6px;
+    color: #30245f;
+}
+
+.teacher__inbox__header p {
+    color: gray;
+    margin: 0;
+}
+
+.teacher__inbox__header span {
+    background: #eee8ff;
+    color: #6846c7;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.teacher__inbox__header button {
+    padding: 9px 16px;
+    background: var(--color1);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.teacher__inbox__layout {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 20px;
+}
+
+.teacher__inbox__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.teacher__inbox__card {
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.teacher__inbox__card:hover,
+.teacher__inbox__card.active {
+    background: #f7f2ff;
+    border-color: var(--color1);
+}
+
+.teacher__inbox__card__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.teacher__inbox__card__top strong {
+    color: #30245f;
+}
+
+.teacher__inbox__card__top span {
+    color: #6846c7;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.teacher__inbox__card h4 {
+    margin: 10px 0 6px;
+}
+
+.teacher__inbox__card p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.teacher__inbox__card small {
+    color: gray;
+}
+
+.teacher__inbox__details {
+    padding: 20px;
+    min-height: 250px;
+    border: 1px solid #eee;
+    border-radius: 9px;
+}
+
+.teacher__inbox__details h3 {
+    color: #30245f;
+}
+
+.teacher__inbox__details > p {
+    color: #777;
+}
+
+.teacher__inbox__content {
+    margin: 20px 0;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+.teacher__empty__inbox {
+    color: gray;
+    padding: 25px 0;
+    text-align: center;
+}
+
+@media (max-width: 800px) {
+    .teacher__inbox__layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .teacher__messages {
+        padding: 15px;
+    }
+    .teacher__message__container {
+        padding: 18px;
+    }
+    .teacher__inbox {
+        padding: 16px;
+    }
+}
