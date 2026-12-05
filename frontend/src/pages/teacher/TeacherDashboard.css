@@ -24,7 +24,7 @@
 }
 
 .teacher__welcome h1 {
-    font-size: 28px;
+    font-size: 34px;
     font-weight: 700;
     margin: 0 0 12px;
     color: rgb(34, 1, 56);
@@ -313,7 +313,7 @@
     }
 
     .teacher__welcome h1 {
-        font-size: 24px;
+        font-size: 30px;
     }
 
 }
