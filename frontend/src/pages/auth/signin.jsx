@@ -7,8 +7,10 @@ import { registerUser } from "../../services/authServices";
 function Signin() {
     const navigate = useNavigate();
 
-    const [formData, setFormData] = useState({ name: "", email: "", password: "",
-        confirmPassword: "", role: "student", grade: ""});
+    const [formData, setFormData] = useState({
+        name: "", email: "", password: "",
+        confirmPassword: "", role: "student", grade: "", section: ""
+    });
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
@@ -38,7 +40,7 @@ function Signin() {
         setError("");
         setSuccess("");
 
-        const { name, email, password, confirmPassword, role, grade} = formData;
+        const { name, email, password, confirmPassword, role, grade, section } = formData;
 
         if (!name.trim() || !email.trim() || !password) {
             setError("Please fill in all required fields.");
@@ -60,13 +62,18 @@ function Signin() {
             return;
         }
 
+        if (role === "student" && !section.trim()) {
+            setError("Please enter your section");
+            return;
+        }
+
         try {
             setLoading(true);
 
             //CREATE FIREBASE ACCOUNT
-            const result = await registerUser( email.trim(), password);
+            const result = await registerUser(email.trim(), password);
 
-            if(!result.success){
+            if (!result.success) {
                 setError(result.message)
                 return
             }
@@ -75,22 +82,23 @@ function Signin() {
             const token = result.token
 
             //SAVE PROFILE IN MONGODB
-            const response = await fetch(`${import.meta.env.VITE__API__URL}/auth/register`,{
+            const response = await fetch(`${import.meta.env.VITE__API__URL}/auth/register`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    Authorization : `Bearer ${token}`
+                    Authorization: `Bearer ${token}`
                 },
                 body: JSON.stringify({
                     name: name.trim(),
                     role,
-                    grade:role === "student" ? grade : ""
+                    grade: role === "student" ? grade.trim() : "",
+                    section: role === "student" ? section.trim() : ""
                 })
             })
 
             const data = await response.json()
 
-            if(!response.ok){
+            if (!response.ok) {
                 setError(data.message || "Profile registration failed")
                 return
             }
@@ -132,23 +140,23 @@ function Signin() {
 
                     <form onSubmit={handleSubmit}>
                         <input type="text" name="name" placeholder="Full name" value={formData.name}
-                            onChange={handleChange} required/>
+                            onChange={handleChange} required />
 
                         <input type="email" name="email" placeholder="Email Address" value={formData.email}
-                            onChange={handleChange} required/>
+                            onChange={handleChange} required />
 
                         <input type="password" name="password" placeholder="Password" value={formData.password}
-                            onChange={handleChange} required/>
+                            onChange={handleChange} required />
 
                         <input type="password" name="confirmPassword" placeholder="Confirm Password" value={formData.confirmPassword}
-                            onChange={handleChange} required/>
+                            onChange={handleChange} required />
 
                         <label>Select Role:</label>
 
                         <div className="btn__sec">
                             {["student", "teacher", "parent"].map((role) => (
                                 <button key={role} type="button"
-                                    className={ formData.role === role ? "active" : ""}
+                                    className={formData.role === role ? "active" : ""}
                                     onClick={() => handleRoleChange(role)}>
                                     {role.charAt(0).toUpperCase() + role.slice(1)}
                                 </button>
@@ -156,13 +164,18 @@ function Signin() {
                         </div>
 
                         {formData.role === "student" && (
-                            <input type="text" name="grade" placeholder="Grade / Class"
-                                value={formData.grade} onChange={handleChange}/>
+                            <>
+                                <input type="text" name="grade" placeholder="Grade / Class"
+                                    value={formData.grade} onChange={handleChange} />
+
+                                <input type="text" name="section" placeholder="Section (Example : A)"
+                                    value={formData.section} onChange={handleChange} />
+                            </>
                         )}
 
-                        {error && ( <p className="auth__error">{error}</p>)}
+                        {error && (<p className="auth__error">{error}</p>)}
 
-                        {success && ( <p className="auth__success">{success}</p>)}
+                        {success && (<p className="auth__success">{success}</p>)}
 
                         <button type="submit" className="btn" disabled={loading}>
                             {loading ? "Creating Account..." : "Sign In"}

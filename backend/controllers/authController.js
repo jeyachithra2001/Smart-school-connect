@@ -1,4 +1,5 @@
 const User = require("../models/User"); 
+const Class = require("../models/Class")
 const crypto = require("crypto")
 
 // GENERATE UNIQUE STUDENT LINKING CODE
