@@ -4,6 +4,7 @@ dotenv.config()
 const express = require("express")
 const cors = require("cors")
 const connectDB = require("./config/db")
+
 const authRoutes = require("./routes/authRoutes")
 const studentRoutes = require("./routes/studentRoutes")
 const homeworkRoutes = require("./routes/homeworkRoutes")
@@ -33,7 +34,7 @@ app.use(cors({
 
 app.use(express.json())
 
-app.use("/api/auth", authRoutes),
+app.use("/api/auth", authRoutes)
 app.use("/api/student", studentRoutes)
 app.use("/api/student/homework", homeworkRoutes)
 app.use("/api/student/messages", messageRoutes)

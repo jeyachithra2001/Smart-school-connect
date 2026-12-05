@@ -50,6 +50,12 @@ const userSchema = new mongoose.Schema({
     isActive : {
         type : Boolean, 
         default : true
+    },
+    studentCode: {
+        type : String,
+        unique: true,
+        sparse: true,
+        trim: true
     }
 },
     {

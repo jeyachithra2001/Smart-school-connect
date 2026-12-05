@@ -1,0 +1,261 @@
+.parent-child-page {
+    width: 100%;
+    padding: 20px;
+    color: #282033;
+}
+
+.parent-child-header {
+    margin-bottom: 25px;
+}
+
+.parent-child-header h2 {
+    font-size: 26px;
+    color: #220138;
+    margin-bottom: 8px;
+}
+
+.parent-child-header p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* LINK CHILD CARD */
+
+.link-child-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+    margin-bottom: 30px;
+}
+
+.link-child-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.child-icon {
+    width: 48px;
+    height: 48px;
+    background: #f0e5fa;
+    color: #5b1685;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.link-child-title h3 {
+    color: #220138;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.link-child-title p {
+    color: #777;
+    font-size: 13px;
+}
+
+.link-child-card form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.link-child-input {
+    display: flex;
+    gap: 12px;
+}
+
+.link-child-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+.link-child-input input:focus {
+    border-color: #5b1685;
+}
+
+.link-child-input button {
+    background: #220138;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.link-child-input button:hover {
+    background: #4b126b;
+}
+
+.link-child-input button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.child-success {
+    color: #168344;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.child-error {
+    color: #d32f2f;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+/* LINKED CHILDREN */
+
+.linked-children-section {
+    margin-top: 25px;
+}
+
+.linked-children-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.linked-children-heading h3 {
+    color: #220138;
+    font-size: 20px;
+}
+
+.linked-children-heading span {
+    background: #f0e5fa;
+    color: #5b1685;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.children-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.child-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+    border-left: 4px solid #5b1685;
+}
+
+.child-card-icon {
+    width: 50px;
+    height: 50px;
+    background: #f0e5fa;
+    color: #5b1685;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.child-details h3 {
+    color: #220138;
+    font-size: 18px;
+    margin-bottom: 13px;
+}
+
+.child-details p {
+    color: #666;
+    font-size: 13px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-wrap: anywhere;
+}
+
+.child-details p i {
+    color: #5b1685;
+    width: 15px;
+}
+
+.child-linked-status {
+    display: inline-block;
+    margin-top: 10px;
+    color: #168344;
+    background: #e7f7ed;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.no-children {
+    background: white;
+    padding: 45px 20px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.no-children i {
+    font-size: 40px;
+    color: #a77ac2;
+    margin-bottom: 15px;
+}
+
+.no-children h3 {
+    color: #220138;
+    margin-bottom: 8px;
+}
+
+.no-children p {
+    color: #777;
+    font-size: 13px;
+}
+
+.child-loading {
+    color: #777;
+    padding: 20px 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .parent-child-page {
+        padding: 12px;
+    }
+
+    .link-child-card {
+        padding: 18px;
+    }
+
+    .link-child-input {
+        flex-direction: column;
+    }
+
+    .link-child-input button {
+        width: 100%;
+    }
+
+    .linked-children-heading h3 {
+        font-size: 17px;
+    }
+
+    .children-grid {
+        grid-template-columns: 1fr;
+    }
+}

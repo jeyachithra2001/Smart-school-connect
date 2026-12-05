@@ -4,6 +4,7 @@ const verifyToken = require("../middleware/authMiddleware")
 const {getParentDashboard} = require("../controllers/parentDashboardController");
 const { getParentHomework, createParentSubtask} = require("../controllers/parentHomeworkController");
 const {sendProgressReport, getParentProgressReports} = require("../controllers/progressReportController");
+const {linkChild ,getMyChildren} = require("../controllers/parentController")
 
 // Parent Dashboard
 router.get("/dashboard", verifyToken, getParentDashboard);
@@ -15,5 +16,10 @@ router.post("/homework/:teacherTaskId/subtasks", verifyToken, createParentSubtas
 // Parent Progress Reports
 router.post( "/progress-reports", verifyToken, sendProgressReport);
 router.get( "/progress-reports", verifyToken, getParentProgressReports);
+
+//Link Child
+router.post("/link-child", verifyToken, linkChild)
+
+router.get("/my-children",verifyToken, getMyChildren)
 
 module.exports = router;

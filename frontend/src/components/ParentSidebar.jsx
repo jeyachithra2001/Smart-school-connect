@@ -10,6 +10,7 @@ function ParentSidebar () {
             </div>
             <div className="sidebar__menus">
                 <NavLink to="/parent" end className="menu__item"><span><i className="fa-brands fa-dashcube"></i></span> Dashboard</NavLink>
+                <NavLink to="/parent/mychild" className="menu__item"><span><i className="fa-solid fa-child"></i></span> My Child </NavLink>
                 <NavLink to="/parent/homework" className="menu__item"><span><i className="fa-solid fa-note-sticky"></i></span> Child Homework</NavLink>
                 <NavLink to="/parent/message" className="menu__item"><span><i className="fa-solid fa-message"></i></span>Messages</NavLink>
                 <NavLink to="/parent/aiassistant" className="menu__item"><span><i className="fa-solid fa-robot"></i></span> AI Assistant</NavLink>

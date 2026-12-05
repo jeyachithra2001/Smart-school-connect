@@ -1,9 +1,26 @@
 const User = require("../models/User"); 
+const crypto = require("crypto")
+
+// GENERATE UNIQUE STUDENT LINKING CODE
+const generateStudentCode = async () => {
+    let studentCode;
+    let exists = true;
+
+    while (exists) {
+        studentCode =
+            "SSC-" +
+            crypto.randomBytes(4).toString("hex").toUpperCase();
+
+        exists = await User.exists({ studentCode });
+    }
+
+    return studentCode;
+};
 
 // REGISTER STUDENT, PARENT AND TEACHER
 const registeredUser = async (req, res) => {
     try {
-        const { name, role, grade } = req.body;
+        const { name, role, grade, section } = req.body;
 
         const firebaseUid = req.firebaseUser.uid;
         const email = req.firebaseUser.email;
@@ -35,13 +52,22 @@ const registeredUser = async (req, res) => {
             });
         }
 
+        // GENERATE CODE ONLY FOR STUDENT
+        let studentCode;
+
+        if (role === "student") {
+            studentCode = await generateStudentCode();
+        }
+
         // CREATE USER PROFILE
         const user = await User.create({
             firebaseUid,
             name: name.trim(),
             email: email.toLowerCase(),
             role,
-            grade: role === "student" ? (grade || "") : ""
+            grade: role === "student" ? (grade || "") : "",
+            section: role === "student" ? (section || "").trim() : "",
+            ...(studentCode && { studentCode })
         });
 
         return res.status(201).json({
