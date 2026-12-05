@@ -24,6 +24,15 @@ const getTeacherDashboard = async (req, res) => {
         const [totalClasses, totalHomework, totalMessages, recentHomework] =
             await Promise.all(
                 [
+                    const express = require("express"); 
+                    const router = express.Router();
+                    const verifyToken = require("../middleware/authMiddleware")
+                    const { getTeacherDashboard } = require("../controllers/teacherDashboardController")
+                    
+                    router.get("/dashboard", verifyToken, getTeacherDashboard)
+                    
+                    module.exports = router;
+
                     Class.countDocuments({
                         teacherId: teacher._id
                     }),
