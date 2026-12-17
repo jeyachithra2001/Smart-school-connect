@@ -2,6 +2,9 @@ const User = require("../models/User");
 const Class = require("../models/Class");
 const mongoose = require("mongoose")
 
+const exactCaseInsensitive = (value) =>
+    new RegExp(`^${value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i");
+
 // CREATE CLASS
 const createClass = async (req, res) => {
     try {
@@ -36,8 +39,8 @@ const createClass = async (req, res) => {
         // Check duplicate class
         const existingClass = await Class.findOne({
             teacherId: teacher._id,
-            className: className.trim(),
-            section: selectedSection
+            className: exactCaseInsensitive(className.trim()),
+            section: exactCaseInsensitive(selectedSection)
         });
 
         if (existingClass) {
@@ -48,10 +51,18 @@ const createClass = async (req, res) => {
         }
 
         // Create new class
+        const students = await User.find({
+            role: "student",
+            isActive: true,
+            grade: exactCaseInsensitive(className.trim()),
+            section: exactCaseInsensitive(selectedSection)
+        }).select("_id");
+
         const newClass = await Class.create({
             className: className.trim(),
             section: selectedSection,
-            teacherId: teacher._id
+            teacherId: teacher._id,
+            students: students.map(student => student._id)
         });
 
         res.status(201).json({
@@ -124,13 +135,25 @@ const assignStudentToClass = async (req, res) => {
         }
 
         const { classId } = req.params;
-        const { studentId } = req.body;
+        const { studentId, studentCode } = req.body;
 
-        if (!mongoose.Types.ObjectId.isValid(classId) ||
-            !mongoose.Types.ObjectId.isValid(studentId)) {
+        if (!mongoose.Types.ObjectId.isValid(classId)) {
             return res.status(400).json({
                 success: false,
-                message: "Invalid class or student ID"
+                message: "Invalid class ID"
+            });
+        }
+
+        const studentQuery = typeof studentCode === "string" && studentCode.trim()
+            ? { studentCode: studentCode.trim().toUpperCase() }
+            : mongoose.Types.ObjectId.isValid(studentId)
+                ? { _id: studentId }
+                : null;
+
+        if (!studentQuery) {
+            return res.status(400).json({
+                success: false,
+                message: "A valid student linking code or student ID is required"
             });
         }
 
@@ -149,7 +172,7 @@ const assignStudentToClass = async (req, res) => {
 
         // Find student
         const student = await User.findOne({
-            _id: studentId,
+            ...studentQuery,
             role: "student",
             isActive: true
         });

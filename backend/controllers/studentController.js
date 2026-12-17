@@ -1,5 +1,5 @@
 const User = require("../models/User")
-const Homework = require("../models/Homework") 
+const Homework = require("../models/Homework")
 const Message = require("../models/Message")
 const Attendance = require("../models/attendance")
 
@@ -63,17 +63,18 @@ const getStudentDashboard = async (req, res) => {
         //6. SEND DASHBOARD RESPONSE
         res.status(200).json({
             success: true, message: "Student dashboard fetched successfully",
-            student: { 
-                id: student._id, 
-                name: student.name, 
-                email: student.email, 
-                grade: student.grade
+            student: {
+                id: student._id,
+                name: student.name,
+                email: student.email,
+                grade: student.grade,
+                studentCode: student.studentCode
             },
-            statistics: { 
-                totalTasks, 
-                openTasks : pendingTasks,
-                pendingTasks, 
-                completedTasks, 
+            statistics: {
+                totalTasks,
+                openTasks: pendingTasks,
+                pendingTasks,
+                completedTasks,
                 dueToday,
                 unreadMessages,
                 attendancePercentage

@@ -95,6 +95,38 @@
     color: #666;
 }
 
+.teacher-classes__student-names {
+    font-size: 13px;
+}
+
+.teacher-classes__assign-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.teacher-classes__assign-form input {
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+}
+
+.teacher-classes__assign-form button {
+    padding: 10px;
+    background: #340052;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.teacher-classes__assign-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 .teacher-classes__error {
     color: #d00000;
     margin-top: 15px;

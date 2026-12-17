@@ -8,6 +8,7 @@ function StudentDashboard() {
     const [dashboard, setDashboard] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [copyMessage, setCopyMessage] = useState("");
 
     const navigate = useNavigate();
 
@@ -41,6 +42,18 @@ function StudentDashboard() {
 
     const studentName = student?.name || "Student";
 
+    const copyStudentCode = async () => {
+        if (!student?.studentCode) return;
+
+        try {
+            await navigator.clipboard.writeText(student.studentCode);
+            setCopyMessage("Code copied!");
+        } catch (copyError) {
+            console.error("Copy Student Code Error:", copyError);
+            setCopyMessage("Unable to copy code. Please copy it manually.");
+        }
+    };
+
     const openTasks = statistics?.openTasks ?? 0;
     const dueToday = statistics?.dueToday ?? 0;
     const unreadMessages = statistics?.unreadMessages ?? 0;
@@ -57,6 +70,25 @@ function StudentDashboard() {
                 </div>
                 <div className="img">
                     <img src={Girl} alt="Student welcome illustration" />
+                </div>
+            </section>
+
+            <section className="student-link-code">
+                <div>
+                    <h2>Student Linking Code</h2>
+                    <p>Share this code with your parent to connect your account.</p>
+                </div>
+                <div className="student-link-code__value">
+                    <strong>{loading ? "Loading..." : student?.studentCode || "Code unavailable"}</strong>
+                    <button
+                        type="button"
+                        onClick={copyStudentCode}
+                        disabled={!student?.studentCode}
+                        aria-label="Copy student linking code"
+                    >
+                        <i className="fa-regular fa-copy"></i> Copy
+                    </button>
+                    {copyMessage && <small role="status">{copyMessage}</small>}
                 </div>
             </section>
 

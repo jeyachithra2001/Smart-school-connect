@@ -40,7 +40,7 @@ useEffect(() => {
 
             if (data.success) {
                 setTeacherName(data.teacherName);
-                setStatistics(data.statistics);
+                console.log(setStatistics(data.statistics));
                 setActivities(data.activities || []);
             }
 

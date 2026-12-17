@@ -5,15 +5,10 @@ const crypto = require("crypto")
 // GENERATE UNIQUE STUDENT LINKING CODE
 const generateStudentCode = async () => {
     let studentCode;
-    let exists = true;
 
-    while (exists) {
-        studentCode =
-            "SSC-" +
-            crypto.randomBytes(4).toString("hex").toUpperCase();
-
-        exists = await User.exists({ studentCode });
-    }
+    do {
+        studentCode = `SSC-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
+    } while (await User.exists({ studentCode }));
 
     return studentCode;
 };
@@ -53,12 +48,16 @@ const registeredUser = async (req, res) => {
             });
         }
 
-        // GENERATE CODE ONLY FOR STUDENT
-        let studentCode;
+        const studentCode = role === "student"
+            ? await generateStudentCode()
+            : undefined;
 
-        if (role === "student") {
-            studentCode = await generateStudentCode();
-        }
+        const studentGrade = role === "student" && typeof grade === "string"
+            ? grade.trim()
+            : "";
+        const studentSection = role === "student" && typeof section === "string"
+            ? section.trim()
+            : "";
 
         // CREATE USER PROFILE
         const user = await User.create({
@@ -66,10 +65,22 @@ const registeredUser = async (req, res) => {
             name: name.trim(),
             email: email.toLowerCase(),
             role,
-            grade: role === "student" ? (grade || "") : "",
-            section: role === "student" ? (section || "").trim() : "",
+            grade: studentGrade,
+            section: studentSection,
             ...(studentCode && { studentCode })
         });
+
+        if (role === "student") {
+            await Class.updateMany(
+                {
+                    className: new RegExp(`^${studentGrade.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i"),
+                    section: new RegExp(`^${studentSection.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i")
+                },
+                {
+                    $addToSet: { students: user._id }
+                }
+            );
+        }
 
         return res.status(201).json({
             success: true,

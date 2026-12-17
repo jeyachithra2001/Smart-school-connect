@@ -10,6 +10,7 @@ const api = axios.create({
 
 //AUTOMATICALLY ATTATCH FIREBASE TOKEN
 api.interceptors.request.use(async (config) => {
+    await auth.authStateReady()
     const currentUser = auth.currentUser
 
     if (currentUser) {

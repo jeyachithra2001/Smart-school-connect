@@ -4,7 +4,7 @@ const Homework = require("../models/Homework");
 const Message = require("../models/Message");
 
 // GET TEACHER DASHBOARD
-const getTeacherDashboard = async (req, res) => {
+const getTeacherDashboard = async (req, res) => { 
     try {
         // FIND LOGGED-IN TEACHER
         const teacher = await User.findOne({

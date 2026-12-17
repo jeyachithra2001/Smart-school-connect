@@ -45,7 +45,7 @@ app.use("/api/parent", parentRoutes)
 app.use("/api/parent/ai", parentAIRoutes)
 app.use("/api/teacher/progress-reports", teacherProgressReportRoutes)
 app.use("/api/notifications", notificationRoutes)
-app.use("/api/teacher/dashboard", teacherDashboardRoutes)
+app.use("/api/teacher", teacherDashboardRoutes)
 app.use("/api/teacher/ai", teacherAIRoutes)
 
 app.get("/", (req, res) => {

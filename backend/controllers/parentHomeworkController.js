@@ -8,7 +8,7 @@ const getParentHomework = async (req, res) => {
         const parent = await User.findOne({
             firebaseUid: req.firebaseUser.uid,
             role: "parent",
-            isActive: true
+            isActive: true 
         });
 
         if (!parent) {

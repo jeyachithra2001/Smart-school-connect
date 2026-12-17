@@ -30,6 +30,59 @@
     object-fit: contain;
 }
 
+.student-link-code {
+    margin: 20px 40px 0;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background: #f7f0fc;
+    border-left: 4px solid #8000a8;
+    border-radius: 10px;
+}
+
+.student-link-code h2 {
+    margin-bottom: 6px;
+    font-size: 18px;
+}
+
+.student-link-code p {
+    color: #666;
+}
+
+.student-link-code strong {
+    color: #340052;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+.student-link-code__value {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.student-link-code__value button {
+    border: 0;
+    border-radius: 6px;
+    padding: 9px 14px;
+    background: #8000a8;
+    color: #fff;
+    cursor: pointer;
+}
+
+.student-link-code__value button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.student-link-code__value small {
+    width: 100%;
+    color: #340052;
+}
+
 /* Statistics Cards */
 
 .dashboard__center__sec {
@@ -234,6 +287,12 @@
     .dashboard__bottom__sec,
     .student__recent__messages {
         padding: 20px;
+    }
+
+    .student-link-code {
+        margin: 20px;
+        align-items: flex-start;
+        flex-direction: column;
     }
 }
 
