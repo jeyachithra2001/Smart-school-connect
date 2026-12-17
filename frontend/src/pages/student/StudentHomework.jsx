@@ -75,7 +75,7 @@ function StudentHomework() {
                             <p>{task.title}</p>
                         </div>
                         
-                        <div>
+                        <div className="homework__status__duedate">
                             <p className={task.status === "completed" ? "homework__status__pos" : "homework__status__neg"}>{task.status}</p>
 
                             {task.dueDate && (

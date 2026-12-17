@@ -42,6 +42,11 @@
     align-items: center;
     gap: 10px;
 }
+.homework__status__duedate{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
 .homework p{
     color: var(--color1);
     font-weight: bold;
