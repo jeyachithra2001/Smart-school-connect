@@ -1,5 +1,6 @@
 .parent__homework {
     width: 100%;
+    min-width: 0;
     min-height: 100vh;
     padding: 28px;
     background: #f8f7fc;
@@ -79,12 +80,19 @@
 /* HOMEWORK GRID */
 .homework__grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px),1fr));
+    gap: 24px;
+    width: 100%;
+    align-items: stretch;
 }
 
 /* HOMEWORK CARD */
 .homework__card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
     background: #fff;
     padding: 23px;
     border-radius: 14px;
@@ -100,9 +108,12 @@
 
 .homework__card__top {
     display: flex;
-    justify-content: space-between;
+    flex-direction: row;
     align-items: center;
-    margin-bottom: 17px;
+    justify-content: space-between;
+    width: 100%;
+    gap: 12px;
+    margin-bottom: 20px;
 }
 
 .homework__icon {
@@ -115,6 +126,7 @@
     color: #6842a6;
     border-radius: 11px;
     font-size: 19px;
+    flex-shrink: 0;
 }
 
 .homework__badge {
@@ -124,27 +136,37 @@
     border-radius: 20px;
     font-size: 11px;
     font-weight: 600;
+    white-space: nowrap;
 }
 
 .homework__card h3 {
-    font-size: 19px;
+    display: block;
+    width: 100%;
+    font-size: 20px;
+    line-height: 1.4;
     color: #39236f;
     margin: 0 0 10px;
+    overflow-wrap: anywhere;
 }
 
 .homework__description {
+    display: block;
+    width: 100%;
     color: #777;
     font-size: 13px;
-    line-height: 1.6;
+    line-height: 1.7;
     margin: 0 0 18px;
+    overflow-wrap: anywhere;
 }
 
 .homework__details {
+    width: 100%;
+    margin-top: auto;
     padding: 15px 0;
     border-top: 1px solid #f0edf5;
     border-bottom: 1px solid #f0edf5;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0,1fr));
     gap: 15px 10px;
 }
 
@@ -163,11 +185,16 @@
 }
 
 .homework__details span {
+    min-width: 0;
     overflow-wrap: anywhere;
 }
 
 .homework__divide__btn {
+    display: block;
     width: 100%;
+    flex-shrink: 0;
+    text-align: center;
+    white-space: normal;
     margin-top: 20px;
     padding: 12px;
     border: none;
@@ -429,6 +456,10 @@
 @media (max-width: 600px) {
     .parent__homework {
         padding: 17px;
+    }
+
+    .homework__grid{
+        grid-template-columns: 1fr;
     }
 
     .parent__homework__header {
